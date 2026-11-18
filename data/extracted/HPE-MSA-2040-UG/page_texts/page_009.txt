@@ -1,0 +1,60 @@
+1    Overview
+
+
+        HPE MSA Storage models are high-performance storage solutions combining outstanding performance with high
+               reliability, availability, flexibility, and manageability. MSA 2040 enclosure models are designed to meet NEBS Level 3,
+          MIL-STD-810G (storage requirements), and European Telco specifications.
+
+MSA 2040 Storage models
+
+         The MSA 2040 enclosures support either large form factor (LFF 12-disk) or small form factor (SFF 24-disk) 2U chassis,
+           using either AC or DC power supplies. MSA Storage models include MSA 2040 SAN and MSA 2040 SAS controllers,
+          which are introduced below.
+
+
+         NOTE:  For additional information about MSA 2040 controller modules, see the following subsections:
+            •   “Controller enclosure—rear panel layout” (page 73)
+            •  “MSA 2040 SAN controller module—rear panel LEDs” (page 74)
+            •  “MSA 2040 SAS controller module—rear panel LEDs” (page 76)
+
+
+         The MSA 2040 enclosures support both traditional linear storage and virtual storage. Virtual storage uses paged-storage
+           technology. For linear storage, a group of disks with an assigned RAID level is called a vdisk or linear disk group. For
+             virtual storage, a group of disks with an assigned RAID level is called a virtual disk group. This guide uses the term vdisk
+         when specifically referring to linear storage, and uses the term disk group otherwise.
+
+MSA 2040 enclosure user interfaces
+
+         The MSA 2040 enclosures support two versions of the Storage Management Utility (SMU), which is a web-based
+            application for configuring, monitoring, and managing the storage system. Both SMU versions (v3 and v2) and the
+          command-line interface are briefly described.
+
+            •   v3 is the primary web interface to manage virtual storage.
+            •   v2 is a secondary web interface to manage linear storage. This legacy interface provides certain functionality that is
+              not available in the v3 interface.
+            •  The command-line interface (CLI) enables you to interact with the storage system using command syntax entered via
+              the keyboard or scripting. You can set a CLI preference to use v3 commands to manage virtual storage or to use v2
+            commands to manage linear storage.
+
+
+         NOTE:  For more information about the web-based application, see the HPE MSA 1040/2040 SMU Reference Guide or
+            online help. For more information about the CLI, see the HPE MSA 1040/2040 CLI Reference Guide.
+
+
+MSA 2040 SAN
+
+        MSA 2040 SAN models use Converged Network Controller technology, allowing you to select the desired host interface
+           protocol from the available Fibre Channel (FC) or Internet SCSI (iSCSI) host interface protocols supported by the system.
+         You can use the CLI to set all controller module host ports to use one of these host interface protocols:
+
+            •   16 Gb FC
+            •  8 Gb FC
+            •  4 Gb FC
+            •   10 GbE iSCSI
+            •   1 GbE iSCSI
+
+
+
+
+
+                                                                        MSA 2040 Storage models     9

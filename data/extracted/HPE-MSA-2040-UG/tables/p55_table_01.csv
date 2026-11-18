@@ -1,0 +1,8 @@
+0,1
+Answer,Actions
+"No theCacheLEDstatusisoff andthecontroller , , doesnotboot .","If valid data is thought to be in Flash see Transporting cache; otherwise , , replacethecontrollermodule ."
+"No theCacheStatusLEDisoff andthecontroller , , boots .","Thesystemhasflusheddatatodisks Iftheproblempersists replacethe . , controllermodule ."
+"Yes , at a strobe 1:10 rate - 1 Hz , and the controller does notboot .",SeeTransportingcache .
+"Yes , at a strobe 1:10 rate - 1 Hz , and the controller boots .","ThesystemisflushingdatatoCompactFlash Iftheproblempersists . , replacethecontrollermodule ."
+"Yes , at a blink 1:1 rate - 1 Hz , and the controller does notboot .",SeeTransportingcache .
+"Yes , at a blink 1:1 rate - 1 Hz , and the controller boots .","The system is in self -refresh mode If the problem persists replace the . , controllermodule ."

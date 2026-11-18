@@ -1,0 +1,9 @@
+0,1,2
+LED Description,,Definition
+1 Powersuppl,yLEDs,See“PowersupplyLEDs”(page77) .
+2 UnitLocator,,Off Normal operation — . Blinking white— Physically identifies the expansion module .
+3 OKtoRemo,ve,Notimplemented .
+4 Fault/Service,Required,Amber — A fault has been detected or a service action is required . Blinking amber — Hardware-controlled powerup or a cache flush or restore error .
+5 FRUOK,,Green — Expansion module is operating normally . Blinking green — System is booting . Off — Expansion module is not OK .
+6 SASInPortS,tatus,Green — Port link is up and connected . Off — Port is empty or link is down .
+7 SASOutPor,tStatus,Green — Port link is up and connected . Off — Port is empty or link is down .

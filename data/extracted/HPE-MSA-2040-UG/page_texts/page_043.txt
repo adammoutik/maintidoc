@@ -1,0 +1,69 @@
+NOTE:  For more information, see either the SMU v3 Configuration Wizard topic about network configuration, or the
+       SMU v2 Configuration Wizard topic about configuring network ports within the SMU Reference Guide.
+
+
+Setting network port IP addresses using the CLI port and cable
+
+         You can set network port IP addresses manually using the command-line interface port and cable. If you have not done
+          so already, you need to enable your system for using the command-line interface port [also see “Using the CLI port and
+         cable—known issues on Windows” (page 46)].
+
+
+         NOTE:  For Linux systems, see “Preparing a Linux computer before cabling to the CLI port” (page 42). For Windows
+          systems see “Downloading a device driver for Windows computers” (page 42).
+
+
+          Network ports on controller module A and controller module B are configured with the following factory-default IP
+             settings:
+
+            •  Management Port IP Address: 10.0.0.2 (controller A), 10.0.0.3 (controller B)
+            •   IP Subnet Mask: 255.255.255.0
+            •  Gateway IP Address: 10.0.0.1
+
+                  If the default IP addresses are not compatible with your network, you must set an IP address for each network port using
+           the command-line interface embedded in each controller module. The command-line interface enables you to access the
+          system using the USB (universal serial bus) communication interface and terminal emulation software. The USB cable
+         and CLI port support USB version 2.0.
+
+         Use the CLI commands described in the steps below to set the IP address for the network port on each controller module.
+         Once new IP addresses are set, you can change them as needed using the SMU. Be sure to change the IP address via the
+       SMU before changing the network configuration.
+
+
+         NOTE:  Changing IP settings can cause management hosts to lose access to the storage system.
+
+
+                1.  From your network administrator, obtain an IP address, subnet mask, and gateway address for controller A, and
+              another for controller B.
+
+              Record these IP addresses so that you can specify them whenever you manage the controllers using the SMU or the CLI.
+
+             2.  Use the provided USB cable to connect controller A to a USB port on a host computer. The USB mini 5 male
+              connector plugs into the CLI port as shown in Figure 30 (generic controller module is shown).
+
+
+
+
+
+                                                                                        Host
+                                                                                       Not Interface                                                                               Shown
+
+
+
+                                                                                                                                                         CLI    SERVICE−2  CLI                                                                          6Gb/s
+                                                                                                                                                                                                                 ACT
+                                                                                                                                                                                                                                                                       LINK   SERVICE−1                    CACHE
+
+                                                                                                                                                                                                                                                                     DIRTY
+
+
+
+                                                                                                                                                                                                                                                                                                                           LINK
+
+            Connect USB cable to CLI
+             port on controller faceplate
+          Figure 30 Connecting a USB cable to the CLI port
+
+
+
+                                                                                                             Obtaining IP values    43

@@ -1,0 +1,4 @@
+0,1,2
+Answer,Possiblereasons,Actions
+No,Systemfunctioningproperly .,Noactionrequired .
+Yes,Thelinkisdown .,Usestandardnetworkingtroubleshootingprocedurestoisolatefaultson thenetwork .

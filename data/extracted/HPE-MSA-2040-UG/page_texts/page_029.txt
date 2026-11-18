@@ -1,0 +1,42 @@
+Connect power cord to legacy AC power supply
+
+          Obtain two suitable AC power cords: one for each AC power supply that will connect to a separate power source. See the
+             illustration at right [in Figure 17 (page 28)] when performing the following steps:
+
+                1.   Verify that the enclosure power switches are in the Off position.
+             2.  Identify the power cord connector on the power supply, and locate the target power source.
+              3.  For each power supply, perform the following actions:
+                  a.  Plug one end of the cord into the power cord connector on the power supply.
+                 b.  Plug the other end of the power cord into the rack power source.
+            4.  Verify connection of primary power cords from the rack to separate external power sources.
+
+Power cycle
+
+         To power on the system:
+
+                1.  Power up drive enclosure(s).
+              Press the power switches at the back of each drive enclosure to the On position. Allow several seconds for the disks
+               to spin up.
+             2.  Power up the controller enclosure next.
+              Press the power switches at the back of the controller enclosure to the On position. Allow several seconds for the
+               disks to spin up.
+
+         To power off the system:
+
+                1.  Stop all I/O from hosts to the system [see “Stopping I/O” (page 50)].
+             2.  Shut down both controllers using either method described below:
+
+             Use the SMU to shut down both controllers, as described in the online help and HPE MSA 1040/2040 SMU
+                  Reference Guide.
+
+                 Proceed to step 3.
+
+             Use the CLI to shut down both controllers, as described in the HPE MSA 2040 CLI Reference Guide.
+              3.  Press the power switches at the back of the controller enclosure to the Off position.
+            4.  Press the power switches at the back of each drive enclosure to the Off position.
+
+
+
+
+
+                                                                                                Powering on/powering off    29

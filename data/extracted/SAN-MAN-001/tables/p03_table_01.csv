@@ -1,0 +1,7 @@
+0,1
+Terme,Definition/verification
+HBA,CartedeconnexionFCcotehote;etatduportetWWPN
+WWPN,IdentifiantdeportFibreChannel;correspondanceinventaire
+Zoning,Reglesdevisibilitedesportsdansunefabric
+LUNmasking,Autorisationd’accesauxvolumesparlesinitiateurs
+MPIO,Gestiondescheminsmultiplesetbasculementselonconfiguration

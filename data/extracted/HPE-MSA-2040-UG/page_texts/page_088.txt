@@ -1,0 +1,61 @@
+Index
+
+Numerics                                                      supported drive enclosures
+                                                            LFF drive enclosure 142U12
+                                                             SFF drive enclosure 15   large form factor (LFF) enclosure 81
+                                             MSA 2040 SAN2U24
+                                                                     enclosure rear panel   small form factor (SFF) enclosure 81
+                                                    AC power supply 73
+                                                                      CLI port (USB - Type B) 13, 73A
+                                                   DC power supply 73
+accessing
+                                                   DC power switch 73
+   CLI (command-line interface) 43                                                                      host ports 13, 73
+  SMU (Storage Management Utility) 47
+                                                                   mini-SAS expansion port 13
+                                                                  network port 13, 73B
+                                                                      reserved port 13, 73
+Belarus Kazakhstan Russia EAC marking 86                                                         SAS expansion port 73
+                                                                             service port 1 13, 73
+C                                                                             service port 2 13, 73
+cables                                         MSA 2040 SAS
+  10GbE iSCSI 32                                                    enclosure rear panel
+  1Gb iSCSI 32                                                        CLI port (USB - Type B) 14
+   Ethernet 35                                      HD mini-SAS ports 14
+  FCC compliance statement 35, 80                                   mini-SAS expansion port 14
+   Fibre Channel 32                                                 network port 14
+  HD mini-SAS 32                                                     reserved port 14
+   routing requirements 80                                                 service port 1 14
+   shielded 35, 80                                                          service port 2 14
+  USB for CLI 43                                                 configuring
+cabling                                                                   direct attach configurations 32
+   connecting controller and drive enclosures 18                      switch attach configurations 35
+   direct attach configurations 32                                connections
+   switch attach configurations 35                                       verify 26
+   to enable Remote Snap replication 36                          console requirement 80
+cache                                                           contacting Hewlett Packard Enterprise 68
+   read ahead 15                                                      controller enclosures
+   self-refresh mode 77                                           connecting to data hosts 30
+   write-through 15                                               connecting to remote management hosts 35
+clearance requirements                                      customer self repair 69
+   service 80
+   ventilation 80                           D
+command-line interface (CLI)                                                             data hosts
+   connecting USB cable to CLI port 43                                                                  defined 30
+  management mode (v3 or v2) 44                                                                     optional software 30
+   using to set controller IP addresses 43                                                            system requirements 30
+CompactFlash                                             DHCP
+  memory card 15                                                                    server 42
+   transporting 55                                                                    disk drive
+components                                                                              slot numbering
+  MSA 2040                                                          LFF enclosure 11
+     enclosure front panel                                                          SFF enclosure 11
+       LFF enclosure 11                                                           documentation
+       SFF enclosure 11                                                                   providing feedback on 69
+     enclosure rear panel
+      AC power supply 12
+      DC power supply 12
+
+
+
+88    Index

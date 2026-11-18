@@ -1,0 +1,72 @@
+Remote site “A”                          Peer sites with failover                       Remote site “B”
+
+
+
+                            Corporate                                                                  Corporate
+                            end-users                                                                  end-users
+
+
+                         LAN                                                   LAN
+
+
+
+                              A1                                                                      B1
+
+
+
+
+                                                                    Ethernet
+                                             WAN
+
+
+                                                                                                  B2
+                                A2
+
+
+
+
+                             FC
+                         SAN
+
+                                                                     FC
+                                                              SAN
+
+
+                                                                         MSA 2040 SAN Storage
+                                                                                               system (typ. 2 places)
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                         6Gb/s   SAS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  6Gb/s   SAS
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                         6Gb/s   SAS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  6Gb/s   SAS
+
+
+
+
+                     A1      FS “A”         App “A”    A2                 A1      FS “A”         App “A”    A2
+                                data              data                                         replica              replica
+
+
+
+                      B1      FS “B”         App “B”    B2                  B1       FS “B”         App “B”    B2
+                                    replica              replica                                    data             data
+
+
+            Key — Server Codes:                                            Data Restore Modes:
+           A1 = "A" File servers                                                             - Replicate back over WAN
+                                                                                                        - Replicate via physical media transfer
+           A2 = "A" Application servers                                            Failover Modes
+            B1  = "B" File servers                                                              - VMware
+                                                                                                        - Hyper V failover to servers
+            B2  = "B" Application servers
+
+          Figure 29 Connecting two storage systems for Remote Snap: multiple servers/SAN fabric/two locations
+
+
+
+
+40    Connecting hosts

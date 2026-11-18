@@ -1,0 +1,61 @@
+NOTE:  The MSA 2040 SAN diagrams that follow use a single representation for each cabling example. This is due to
+           the fact that the port locations and labeling are identical for each of the three possible interchangeable SFPs supported
+          by the system.
+
+
+           Within each cabling connection category, the MSA 2040 SAS model is shown beneath the MSA 2040 SAN model.
+
+Single-controller configurations
+
+        One server/one HBA/single path
+
+         MSA 2040 SAN
+
+
+                                Server
+
+
+                                                              IOM blank
+
+
+
+         MSA 2040 SAS
+
+
+                                Server
+
+
+                                                              IOM blank
+
+
+          Figure 19 Connecting hosts: direct attach—one server/one HBA/single path
+
+Dual-controller configurations
+
+        One server/one HBA/dual path
+
+         MSA 2040 SAN
+
+
+                                Server
+
+
+
+
+
+         MSA 2040 SAS
+
+
+                                Server
+
+
+
+
+
+          Figure 20 Connecting hosts: direct attach—one server/one HBA/dual path
+
+
+
+
+
+                                                                                        Connecting the enclosure to data hosts    33

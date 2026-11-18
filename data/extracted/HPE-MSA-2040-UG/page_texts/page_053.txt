@@ -1,0 +1,63 @@
+Table 8  Diagnostics LED status: Front panel disks “Fault/UID” (continued)
+
+          Answer          Possible reasons                  Actions
+
+              Yes, and the      The disk drive is offline. A predictive     •   Check the event log for specific information regarding the fault.
+             Online/Activity     failure alert may have been received for  •    Isolate the fault.
+          LED is off.           this device.                                                                               •   Contact an authorized service provider for assistance.
+
+              Yes, and the      The disk drive is active, but a predictive  •   Check the event log for specific information regarding the fault.
+             Online/Activity     failure alert may have been received for  •    Isolate the fault.
+          LED is blinking.     this device.                                                                               •   Contact an authorized service provider for assistance.
+
+
+
+         NOTE:  See “FDE considerations” (page 17).
+
+
+Is a connected host port Host Link Status LED off?
+
+         Table 9  Diagnostics LED status: Rear panel “Host Link Status”
+
+          Answer    Possible reasons                       Actions
+
+          No        System functioning properly.              No action required.
+
+                                                                       (see Link LED note: page 76)
+
+            Yes       The link is down.                                 •   Check cable connections and reseat if necessary.
+                                                                               •   Inspect cables for damage. Replace cable if necessary.
+                                                                               •   Swap cables to determine if fault is caused by a defective cable.
+                                                                       Replace cable if necessary.
+                                                                               •   Verify that the switch, if any, is operating properly. If possible, test
+                                                                          with another port.
+                                                                               •   Verify that the HBA is fully seated, and that the PCI slot is
+                                                                powered on and operational.
+                                                                               •    In the SMU, review event logs for indicators of a specific fault in a
+                                                                         host data path component. Follow any Recommended Actions.
+                                                                               •   Contact an authorized service provider for assistance.
+                                                                               •   See “Isolating a host-side connection fault” (page 55).
+
+Is a connected port Expansion Port Status LED off?
+
+         Table 10  Diagnostics LED status: Rear panel “Expansion Port Status”
+
+          Answer   Possible reasons                        Actions
+
+          No        System functioning properly.              No action required.
+
+            Yes       The link is down.                                 •   Check cable connections and reseat if necessary.
+                                                                               •   Inspect cable for damage. Replace cable if necessary.
+                                                                               •   Swap cables to determine if fault is caused by a defective cable.
+                                                                       Replace cable if necessary.
+                                                                               •    In the SMU, review event logs for indicators of a specific fault in a
+                                                                         host data path component. Follow any Recommended Actions.
+                                                                               •   Contact an authorized service provider for assistance.
+                                                                               •   See “Isolating a controller module expansion port connection
+                                                                                        fault” (page 57).
+
+
+
+
+
+                                                                                                                    Diagnostic steps    53

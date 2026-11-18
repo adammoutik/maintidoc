@@ -1,0 +1,4 @@
+0,1,2
+Answer,Possiblereasons,Actions
+No,Systemfunctioningproperly .,Noactionrequired .
+Yes,"Thepowersupplyunitorafanis operatingatanunacceptable voltage/RPMlevel orhasfailed , .","Whenisolatingfaultsinthepowersupply rememberthatthefansinboth , modulesreceivepowerthroughacommonbusonthemidplane soifa , powersupplyunitfails thefanscontinuetooperatenormally , . • Check that the power supply FRU is firmly locked into position . • Check that the power cable is connected to a power source . • Check that the power cable is connected to the power supply module ."

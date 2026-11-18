@@ -1,0 +1,19 @@
+Mixed Environment
+
+The following figure shows mixed configuration, that is SAS direct attached and host connectivity via the
+SAN (that is FC or Ethernet switch).
+
+
+
+
+
+Figure 4. Mixed Environment
+
+    NOTE: The SAS host ports in the PowerVault MD3800f and MD3820f storage arrays are
+    recommended to be connected to a secondary host or backup network.
+
+
+
+
+
+                                                                                                17

@@ -1,0 +1,73 @@
+Dual-controller configuration
+
+          Each of the following diagrams show the rear panel of two MSA 2040 SAN controller enclosures equipped with
+            dual-controller modules. The controller modules can use qualified SFP options of the same type, or they can use a
+          combination of qualified SFP options supporting different interface protocols.
+
+
+         IMPORTANT:  Whereas linear storage supports FC and iSCSI host interface protocols for replication, virtual storage
+           supports iSCSI host interface protocol for replication. Both linear and virtual storage support qualified FC and iSCSI SFP
+           options for host connection.
+
+
+          Multiple servers/single network
+
+         The diagram below shows the rear panel of two MSA 2040 SAN controller enclosures with both I/O and replication
+           occurring on the same physical network.
+
+                   MSA 2040 SAN Storage system                       MSA 2040 SAN Storage system
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                      6Gb/s   SAS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 6Gb/s   SAS
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                      6Gb/s   SAS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 6Gb/s   SAS
+
+
+
+
+
+                                              Switch                                      To host server(s)
+
+          Figure 26 Connecting two storage systems for Remote Snap: multiple servers/one switch/one location
+
+         The diagram below shows host interface connections and replication, with I/O and replication occurring on different
+           networks. For optimal protection, use two switches. Connect two ports from each controller module to the first switch to
+              facilitate I/O traffic, and connect two ports from each controller module to the second switch to facilitate replication.
+          Using two switches in tandem avoids the potential single point of failure inherent to using a single switch, however, if one
+           switch fails, either I/O or replication will fail, depending on which of the switches fails.
+
+
+                    MSA 2040 SAN Storage system                     MSA 2040 SAN Storage system
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                        6Gb/s   SAS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 6Gb/s   SAS
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                        6Gb/s   SAS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 6Gb/s   SAS
+
+
+
+
+
+                                                 I/O switch                                                Switch
+                                                                                                                        (replication)
+                                To host server(s)
+
+          Figure 27 Connecting two storage systems for Remote Snap: multiple servers/switches/one location
+
+
+
+
+
+38    Connecting hosts

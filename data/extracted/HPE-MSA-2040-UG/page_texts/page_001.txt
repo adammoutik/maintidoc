@@ -1,0 +1,20 @@
+MSA 2040 User Guide
+For firmware release GL220 and GL225
+
+
+
+
+
+Abstract
+
+This document describes initial hardware setup for HPE MSA 2040 controller enclosures, and is intended for use by
+storage system administrators familiar with servers and computer networks, network administration, storage system
+installation and configuration, storage area network management, and relevant protocols.
+
+
+
+
+
+Part Number: 723983-008
+Published: September 2018
+Edition: 2

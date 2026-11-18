@@ -1,0 +1,22 @@
+{
+  "document_id": "SAN-MAN-001",
+  "title": "Manuel de Maintenance SAN-LAB 2000 (Référence Projet Intégrateur)",
+  "version": "v1.0",
+  "sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+  "equipment_type": "SAN-LAB-2000",
+  "allowed_groups": [
+    "tech_n1",
+    "tech_n2",
+    "supervisor",
+    "admin"
+  ],
+  "language": "fr",
+  "page_count": 9,
+  "num_texts": 12,
+  "num_tables": 9,
+  "num_images": 6,
+  "num_ocr_elements": 5,
+  "source_filename": "Manuel_Maintenance_SAN_Projet_Integrateur.pdf",
+  "source_url": "local://Manuel_Maintenance_SAN_Projet_Integrateur.pdf",
+  "ingested_at": "2026-11-10T03:49:36.374725+00:00"
+}

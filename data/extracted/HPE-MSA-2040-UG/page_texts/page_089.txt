@@ -1,0 +1,58 @@
+E                                          L
+EAC marking                                          LEDs
+   Belarus Kazakhstan Russia 86                                      disk drives 72
+electromagnetic compatibility (EMC) 79                             enclosure front panel
+electrostatic discharge                                               Enclosure ID 70, 71
+  grounding methods 83                                               Fault ID 70, 71
+   precautions 83                                                 Heartbeat 70, 71
+enclosure                                                             Unit Identification (UID) 70, 71
+   cabling 18                                                      enclosure rear panel
+  dimensions 81                                    MSA 2040 SAN
+   IDs, correcting 50                                           10GbE iSCSI Host Link Status/Link Activity 74
+   input frequency requirement 82                                  1Gb iSCSI Host Link Status/Link Activity 75
+   input voltage requirement 82                                     Cache Status 74, 75
+   installation checklist 17                                            Expansion Port Status 74, 75
+   site requirements 81                                                     Fault/Service Required 74, 75
+   troubleshooting 50                                         FC Host Link Status/Link Activity 74
+  web-browser based configuring and provisioning 47               FRU OK 74, 75
+   weight 81                                                     Network Port Link Active 74, 75
+Ethernet cables                                                  Network Port Link Speed 74, 75
+   requirements 35                                     OK to Remove 74, 75
+EuroAsian Economic Commission (EAC) 86                                Unit Locator 74, 75
+                                               MSA 2040 SAS
+F                                                                        6/12 Gb Host Link Activity 76
+faults                                                                     6/12 Gb Host Link Status 76
+   isolating                                                      Cache Status 76
+     expansion port connection fault 57                               Expansion Port Status 76
+     host-side connection 55                                              Fault/Service Required 76
+     methodology 48                                      FRU OK 76
+                                                               Network Port Link Active 76
+H                                                             Network Port Link Speed 76
+                                                  OK to Remove 76host interface ports
+                                                                         Unit Locator 76  FC host interface protocol
+                                                           power supply unit     loop topology 31
+                                                                         Input Source Power Good 77      point-to-point protocol 31
+                                                                    Voltage/Fan Fault/Service Required 77   iSCSI host interface protocol
+                                                              supported drive enclosures (expansion)       1 Gb 32
+                                                          LFF enclosure rear panel    10GbE 31
+                                                                            Fault/Service Required 78     mutual CHAP 31, 32
+                                                      FRU OK 78  SAS host interface protocol 32
+                                                  OK to Remove 78  SFP transceivers 30
+                                                              power supply 78hosts
+                                                         SAS In Port Status 78   defined 30
+                                                         SAS Out Port Status 78   stopping I/O 51
+                                                                         Unit Locator 78
+I                                                                          local management host requirement 80
+IDs, correcting for enclosure 50                                        P
+installing enclosures
+                                                                   physical requirements 81   installation checklist 17
+                                                       power cord requirements 82IP addresses
+                                                       power cycle   setting using CLI 43
+                                                         power off 27, 29   setting using DHCP 42
+                                                         power on 27, 29
+
+
+
+
+
+                                                                                                                         Index    89

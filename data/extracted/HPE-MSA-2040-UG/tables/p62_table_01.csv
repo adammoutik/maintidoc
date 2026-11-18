@@ -1,0 +1,5 @@
+0,1,2
+Answer,Possiblereasons,Actions
+Yes,Systemfunctioningproperly .,Noactionrequired .
+No,LastSuccessfulRunshowsN/A .,"• In the Volumes topic , click on the volume that is a member of the replicationset .  SelecttheReplicationSetstable .  ChecktheLastSuccessfulRuninformation . • If a replication has not run successfully , use the SMU v3 to replicate as describedinthesectionaboutworkingintheReplicationstopicwithinthe SMUReferenceGuide ."
+No,Communicationlinkisdown .,Seeactionsdescribedin“Canyouviewinformationaboutremotelinks?” (page60) .

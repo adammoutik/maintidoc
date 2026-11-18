@@ -1,0 +1,4 @@
+0,1,2
+Answer,Possiblereasons,Actions
+No,Systemfunctioningproperly .,Noactionrequired .
+Yes,"Afaultconditionexists/occurred . IfinstallinganI/OmoduleFRU themodule , hasnotgoneonlineandlikelyfailedits self -test .","• ChecktheLEDsonthebackofthecontrollerenclosuretonarrow thefaulttoaFRU connection orboth , , . • Check the event log for specific information regarding the fault . FollowanyRecommendedActions . • If installing an IOM FRU , try removing and reinstalling the new IOM , andchecktheeventlogforerrors . • If the above actions do not resolve the fault , isolate the fault , and contactanauthorizedserviceproviderforassistance Replacement . maybenecessary ."

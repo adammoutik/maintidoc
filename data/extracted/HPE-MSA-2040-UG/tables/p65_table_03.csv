@@ -1,0 +1,4 @@
+0,1,2
+Answer,Possiblereasons,Actions
+Yes,Systemfunctioningproperly .,Noactionrequired .
+No,Communicationlinkisdown .,Seeactionsdescribedin“Canyouviewinformationaboutremotelinks?” (page60) .

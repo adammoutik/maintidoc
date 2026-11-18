@@ -1,0 +1,5 @@
+0,1,2
+Answer,Possiblereasons,Actions
+Yes,Systemfunctioningproperly .,Noactionrequired .
+No,RemoteSnapisnotlicensedoneach controllerenclosureusedforreplication .,Seeactionsdescribedin“CanyousuccessfullyusetheRemoteSnapfeature?” (page62) .
+No,Nonexistentreplicationset .,"• Determine existence of primary or secondary volumes . • If a replication set has not been successfully created , use the Replication SetupWizardtocreateone . • Review event logs (in the Configuration View panel , right-click the system andselectView>EventLog)forindicatorsofaspecificfaultina , replicationdatapathcomponent FollowanyRecommendedActions . ."

@@ -1,0 +1,7 @@
+0,1,2
+Answer,Possiblereasons,Actions
+Yes,Systemfunctioningproperly .,Noactionrequired .
+No,RemoteSnapisnotlicensedoneach controllerenclosureusedforreplication .,Seeactionsdescribedin“CanyousuccessfullyusetheRemoteSnapfeature?” (page60) .
+No,Nonexistentreplicationset .,"• Determine existence of primary or secondary volumes . • If a replication set has not been successfully created , use the Replications topic selectAction>CreateReplicationSettocreateone , . • Review event logs (in the footer , click the events panel and select Show EventList)forindicatorsofaspecificfaultinareplicationdatapath component FollowanyRecommendedActions . ."
+No,Networkerroroccurredduring in-progress replication .,"• Revieweventlogsforindicatorsofaspecificfaultinareplicationdata pathcomponent FollowanyRecommendedActions . . • Click in the Volumes topic , then click on a volume name in the volumes list ClicktheReplicationSetstabtodisplayreplicationsandassociated . metadata . • Replicationsthatenterthesuspendedstatecanberesumedmanually (seetheSMUReferenceGuideforadditionalinformation) ."
+No,Communicationlinkisdown .,Seeactionsdescribedin“Canyouviewinformationaboutremotelinks?” (page60) .

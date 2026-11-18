@@ -1,0 +1,4 @@
+0,1,2
+Answer,Possiblereasons,Actions
+No,Systemfunctioningproperly .,Noactionrequired . (seeLinkLEDnote:page76)
+Yes,Thelinkisdown .,"• Check cable connections and reseat if necessary . • Inspect cables for damage . Replace cable if necessary . • Swap cables to determine if fault is caused by a defective cable . Replacecableifnecessary . • Verify that the switch , if any , is operating properly . If possible , test withanotherport . • Verify that the HBA is fully seated , and that the PCI slot is poweredonandoperational . • In the SMU , review event logs for indicators of a specific fault in a hostdatapathcomponent FollowanyRecommendedActions . . • Contact an authorized service provider for assistance . • See “Isolating a host-side connection fault” (page 55) ."

@@ -1,0 +1,22 @@
+Figure 2. Three SAN-Attached Host Servers Connected to a Storage Array Using Multiple Paths
+
+Table 1. Three SAN-Attached Host Servers Connected to a Storage Array Using Multiple Paths
+
+               Switch Fabric A                                Switch Fabric B
+
+           Zone1_Server1_HBA_0                       Zone4_Server1_HBA_1
+
+               Server1_HBA_0                                Server1_HBA_1
+
+                Array1_Ctrl-0-0                                   Array1_Ctrl-0-1
+
+                 Array1_Ctrl-0-3                                   Array1_Ctrl-0-2
+
+                 Array1_Ctrl-1-0                                     Array1_Ctrl-1-1
+
+                 Array1_Ctrl-1-2                                    Array1_Ctrl-1-3
+
+
+
+
+                                                                                            13

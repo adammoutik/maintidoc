@@ -1,0 +1,6 @@
+0,1,2
+Description,Location,Event/FaultIDLEDcondition
+Fan1,Powersupply1,"<4000RPM ,"
+Fan2,Powersupply1,"<4000RPM ,"
+Fan3,Powersupply2,"<4000RPM ,"
+Fan4,Powersupply2,"<4000RPM ,"

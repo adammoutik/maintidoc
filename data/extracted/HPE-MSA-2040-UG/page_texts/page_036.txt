@@ -1,0 +1,61 @@
+Connecting two storage systems to replicate volumes
+
+         Remote Snap replication is a licensed feature for disaster-recovery. This feature performs asynchronous replication of
+            block-level data from a volume in a primary system to a volume in a secondary system by creating an internal snapshot of
+           the primary volume, and copying the snapshot data to the secondary system via FC (linear storage only) or iSCSI links.
+            Replication can be completed using either the SMU v3 for virtual storage or the SMU v2 for linear storage.
+
+         The two associated volumes form a replication set, and only the primary volume (source of data) can be mapped for
+           access by a server. Both systems must be licensed to use Remote Snap, and must be connected through switches to the
+         same fabric or network (no direct attach). The server accessing the replication set need only be connected to the primary
+           system. If the primary system goes offline, a connected server can access the replicated data from the secondary system.
+
+            Replication configuration possibilities are many, and can be cabled—in switch attach fashion—to support MSA 2040 SAN
+          systems on the same network, or on different networks (MSA 2040 SAS systems do not support replication). As you
+           consider the physical connections of your system—specifically connections for replication—keep several important
+           points in mind:
+            •   Ensure that controllers have connectivity between systems, whether local or remote.
+            •  Whereas linear storage supports FC and iSCSI host interface ports for replication, virtual storage supports iSCSI host
+                interface ports for replication. Both linear and virtual storage support all qualified SFP options for host connection.
+            •   Assign specific ports for replication whenever possible. By specifically assigning ports available for replication, you
+                free the controller from scanning and assigning the ports at the time replication is performed.
+            •   For remote replication, ensure that all ports assigned for replication are able to communicate appropriately with the
+             remote replication system (see the CLI Reference Guide for more information):
+             For linear replications, use the verify remote-link command.
+             For virtual replications, use the query peer-connection command.
+            •   Allow a sufficient number of ports to perform replication. This permits the system to balance the load across those
+               ports as I/O demands rise and fall. On dual-controller enclosures, if some of the volumes replicated are owned by
+                controller A and others are owned by controller B, then allow at least one port for replication on each controller
+            module—and possibly more than one port per controller module—depending on replication traffic load.
+            •    If using the SMU v2 be sure of the desired link type before creating the replication set, because you cannot change
+              the replication link type after creating the replication set.
+            •   For the sake of system security, do not unnecessarily expose the controller module network port to an external
+             network connection.
+
+          Conceptual cabling examples address cabling on the same network and cabling relative to different networks. Both single
+         and dual-controller MSA 2040 SAN environments support replication.
+
+
+         IMPORTANT:  Remote Snap must be licensed on all systems configured for replication, and the controller module
+           firmware version must be compatible on all systems licensed for replication.
+
+
+
+         NOTE:  Systems must be correctly cabled before performing replication. See the following documents for more
+           information about using Remote Snap to perform replication tasks:
+            •  HPE Remote Snap technical white paper
+            •  HPE MSA 1040/2040 Best Practices
+            •  HPE MSA 1040/2040 SMU Reference Guide
+            •  HPE MSA 1040/2040 CLI Reference Guide
+            •  HPE MSA 1040/2040 Event Descriptions Reference Guide
+            •  HPE MSA 2040 Cable Configuration Guide
+
+
+         To access user documents, see the MSA 2040 manuals site:
+
+              http://www.hpe.com/support/msa2040/manuals.
+
+
+
+
+36    Connecting hosts

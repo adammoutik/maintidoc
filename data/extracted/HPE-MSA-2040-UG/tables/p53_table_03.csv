@@ -1,0 +1,4 @@
+0,1,2
+Answer,Possiblereasons,Actions
+No,Systemfunctioningproperly .,Noactionrequired .
+Yes,Thelinkisdown .,"• Check cable connections and reseat if necessary . • Inspect cable for damage . Replace cable if necessary . • Swap cables to determine if fault is caused by a defective cable . Replacecableifnecessary . • In the SMU , review event logs for indicators of a specific fault in a hostdatapathcomponent FollowanyRecommendedActions . . • Contact an authorized service provider for assistance . • See“Isolatingacontrollermoduleexpansionportconnection fault”(page57) ."

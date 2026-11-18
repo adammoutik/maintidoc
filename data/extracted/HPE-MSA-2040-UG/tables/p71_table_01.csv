@@ -1,0 +1,8 @@
+0,1,2
+LED,Description,Definition
+1,EnclosureID,Green — On Enablesyoutocorrelatetheenclosurewithlogicalviewspresentedby managementsoftware SequentialenclosureIDnumberingofcontroller . enclosuresbeginswiththeinteger1 TheenclosureIDforanattacheddriv . enclosureisnonzero .
+2,DiskdriveOnline/Activity,See“DiskdriveLEDs”(page72) .
+3,DiskdriveFault/UID,See“DiskdriveLEDs”(page72) .
+4,UnitIdentification(UID),Blue Identified — . Off — Identity LED off .
+5,Heartbeat,Green — The enclosure is powered on with at least one power supply operatingnormally . Off — Both power supplies are off; the system is powered off .
+6,FaultID,"Amber — Fault condition exists . The event has been identified , but the problemneedsattention . Off — No fault condition exists ."

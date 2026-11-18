@@ -1,0 +1,32 @@
+Figure 3. Remote Replication Cabling
+
+Table 2. Remote Replication
+
+                Switch Fabric A                                Switch Fabric B
+
+            Zone1_Server1_HBA_0                       Zone6_Server1_HBA_1
+
+                Server1_HBA_0                                Server1_HBA_1
+
+                 Array1_Ctrl-0-0                                   Array1_Ctrl-0-1
+
+                  Array1_Ctrl-1-0                                   Array1_Ctrl-0-2
+
+                  Array1_Ctrl-1-2                                     Array1_Ctrl-1-1
+
+          Zone2_Server2_HBA_0_0                     Zone7_Server2_HBA_0_1
+
+              Server2_HBA_0_0                             Server2_HBA_0_1
+
+                 Array1_Ctrl-0-0                                   Array1_Ctrl-0-1
+
+                  Array1_Ctrl-1-0                                   Array1_Ctrl-0-2
+
+                  Array1_Ctrl-1-2                                     Array1_Ctrl-1-1
+
+          Zone3_Server2_HBA_1_0                     Zone8_Server2_HBA_1_1
+
+
+
+
+                                                                                            15

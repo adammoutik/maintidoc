@@ -1,0 +1,71 @@
+The SMU v3
+
+        Can you successfully use the Remote Snap feature?
+
+         Table 15  Diagnostics for replication setup: Using Remote Snap feature (v3)
+
+          Answer   Possible reasons                  Actions
+
+            Yes       System functioning properly.         No action required.
+
+          No       Remote Snap is not licensed on each      Verify licensing of the optional feature per system:
+                           controller enclosure used for replication.
+                                                                       •    In the Home topic in the SMU v3, select Action > Install License.
+                                                                       •   The License Settings panel opens and displays information about each
+                                                                       licensed feature.
+                                                                       •     If the Replication feature is not enabled, obtain and install a valid license
+                                                                            for Remote Snap.
+                                                                       •   For more information on licensing, see the “Installing a license” chapter in
+                                                                  the SMU Reference Guide.
+
+
+                                                         NOTE:  Remote Snap is only supported by MSA 2040 SAN
+                                                                                controller enclosures (configured for iSCSI).
+
+
+          No        Compatible firmware revision           Perform the following actions on each system used for replication:
+                        supporting Remote Snap is not running
+                                                                       •    In the System topic, select Action > Update Firmware.
+                    on each system used for replication.
+                                                                       •   The Update Firmware panel opens. The Update Controller Modules tab
+                                                          shows firmware versions installed in each controller.
+                                                                       •     If necessary, update the controller module firmware to ensure
+                                                                        compatibility with other systems.
+                                                                       •   For more information on compatible firmware, see the “Updating
+                                                                   firmware” chapter in the SMU Reference Guide.
+
+          No          Invalid cabling connection.                Verify controller enclosure cabling.
+                                    (If multiple controller enclosures are
+                                                                       •   Verify use of proper cables.
+                         used, check the cabling for each system)
+                                                                       •   Verify proper cabling paths for host connections.
+                                                                       •   Verify cabling paths between replication ports and switches are visible to
+                                                          one another.
+                                                                       •   Verify that cable connections are securely fastened.
+                                                                       •   Inspect cables for damage and replace if necessary.
+
+        Can you view information about remote links?
+
+         Table 16  Diagnostics for replication setup: Viewing information about remote links (v3)
+
+          Answer   Possible reasons                  Actions
+
+            Yes       System functioning properly.         No action required.
+
+          No       Communication link is down.              •   Verify controller enclosure cabling (see Table 15).
+                                                                       •   Review event logs for indicators of a specific fault in a host or replication
+                                                                 data path component.
+                                                                       •    In the footer, click the events panel and select Show Event List. This will
+                                                         open the Event Log Viewer panel.
+                                                                       •   Verify valid IP address of the network port on the remote system.
+                                                                       •    Click in the Volumes topic, then click on a volume name the volumes list.
+                                                                            Click the Replication Sets tabs to display replications and associated
+                                                                 metadata.
+                                                                       •    Alternatively, click in the Replications topic to display replications and
+                                                                    associated metadata.
+
+
+
+
+
+60    Troubleshooting

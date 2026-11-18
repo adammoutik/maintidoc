@@ -1,0 +1,66 @@
+Physical requirements
+
+         The floor space at the installation site must be strong enough to support the combined weight of the rack, controller
+            enclosures, drive enclosures (expansion), and any additional equipment. The site also requires sufficient space for
+             installation, operation, and servicing of the enclosures, together with sufficient ventilation to allow a free flow of air to all
+            enclosures.
+
+           Table 31 and Table 32 list enclosure dimensions and weights. Weights are based on an enclosure having a full
+          complement of disk drives, two controller or expansion modules, and two power supplies installed. “2U12” denotes the
+         LFF enclosure (12 disks) and “2U24” denotes the SFF enclosure (24 disks).
+
+           Table 32 provides weight data for MSA 2040 controller enclosures and select drive enclosures. For information about
+           other HPE MSA drive enclosures that may be cabled to these systems (i.e., D2700), check the QuickSpecs:
+           http://www.hpe.com/support/msa2040/QuickSpecs. If a website location has changed, a Google search for
+        HPE 2040 quickspecs will provide a link.
+
+         Table 31  Rackmount enclosure dimensions
+
+            Specifications                              Rackmount
+
+         2U Height (y-axis)                                      8.9 cm (3.5 inches)
+
+           Width (x-axis):
+
+             •   Chassis only                                    44.7 cm (17.6 inches)
+             •   Chassis with bezel ear caps                         47.9 cm (18.9 inches)
+
+          Depth (z-axis):
+          SFF drive enclosure (2U24)
+
+             •  Back of chassis ear to controller latch             50.5 cm (19.9 inches)
+             •   Front of chassis ear to back of cable bend          57.9 cm (22.8 inches)
+
+          LFF drive enclosure (2U12)
+
+             •  Back of chassis ear to controller latch             60.2 cm (23.7 inches)
+             •   Front of chassis ear to back of cable bend           67.1 cm (26.4 inches)
+
+                                                                                                                                     .Table 32  Rackmount enclosure weights
+
+            Specifications                              Rackmount
+
+        MSA 2040 SAN Array SFF enclosure                  8.6 kg (19.0 lb) [chassis]
+
+             •   Chassis with FRUs (no disks)1,2                      19.9 kg (44.0 lb)
+             •   Chassis with FRUs (including disk)1,3              25.4 kg (56.0 lb)
+
+        MSA 2040 SAN Array LFF enclosure                    9.9 kg (22.0 lb) [chassis]
+
+             •   Chassis with FRUs (no disks)1,2                      21.3 kg (47.0 lb)
+             •   Chassis with FRUs (including disks)1,3            30.8 kg (68.0 lb)
+
+        MSA 2040 or P2000 6 Gb 3.5" drive enclosure         9.9 kg (22.0 lb) [chassis]
+
+             •   Chassis with FRUs (no disks)1,2                      21.3 kg (47.0 lb)
+             •   Chassis with FRUs (including disks)1,3            30.8 kg (68.0 lb)
+
+                         1 Weights shown are nominal, and subject to variances.
+                  2 Weights may vary due to different power supplies, IOMs, and differing calibrations between scales.
+                  3 Weights may vary due to actual number and type of disk drives (SAS or SSD) installed.
+
+
+
+
+
+                                                                                                                  Physical requirements     81

@@ -1,0 +1,48 @@
+1
+Introduction
+
+This document provides information about deploying Dell PowerVault MD3800f and MD3820f Fibre
+Channel storage arrays. The deployment process includes:
+•  Hardware installation
+•  Modular Disk Storage Manager (MDSM) software installation
+•   Initial system configuration
+
+Other information includes system requirements, storage array organization, and utilities.
+
+    NOTE: For more information on product documentation, see dell.com/support/manuals.
+
+MDSM enables an administrator to configure and monitor storage arrays for optimum usability. The
+version of MDSM included on the PowerVault MD series resource media can be used to manage both the
+Dell PowerVault PowerVault MD3800f and MD3820f systems and the earlier PowerVault MD series
+storage arrays. MDSM is compatible with both Microsoft Windows and Linux operating systems.
+
+
+System Requirements
+
+Before installing and configuring the PowerVault MD3800f and MD3820f series hardware and software,
+ensure that the minimum system requirements are met, and the supported operating system is installed.
+For more information, see the Dell PowerVault MD34/38 Series Support Matrix at dell.com/support/
+manuals.
+
+Management Station Requirements
+
+A management station uses MDSM to configure and manage storage arrays across the network. For
+management station requirements, see Dell PowerVault MD34xx/38xx Series Support Matrix at dell.com/
+powervaultmanuals.
+
+Introduction to Storage Arrays
+
+A storage array includes various hardware components, such as physical disks, RAID controller modules,
+fans, and power supplies, gathered into enclosures. The physical disks are accessed through the RAID
+controller modules.
+
+One or more host servers attached to the storage array can access the data on the storage array. You can
+also establish multiple physical paths between the hosts and the storage array so that loss of any single
+path (for example, through failure of a host server port) does not result in loss of access to data on the
+storage array.
+
+The storage array is managed by MDSM running on a:
+
+
+
+                                                                                     5

@@ -1,0 +1,49 @@
+Can you view information about remote links?
+
+Table 21  Diagnostics for replication setup: Viewing information about remote links (v2)
+
+ Answer   Possible reasons                  Actions
+
+ Yes       System functioning properly.         No action required.
+
+ No          Invalid login credentials                   •   Verify user name with Manage role on remote system.
+                                                         •   Verify user’s password on remote system.
+
+ No       Communication link is down.              •   Verify controller enclosure cabling (see Table 20).
+                                                         •   Review event logs (in the Configuration View panel, right-click the
+                                                       system, and select View > Event Log) for indicators of a specific fault in a
+                                                      host or replication data path component.
+                                                         •   Verify valid IP address of the network port on the remote system.
+                                                         •    In the Configuration View panel, right-click the remote system, and select
+                                                     Tools > Check Remote System Link. Click Check Links.
+
+Can you create a replication set?
+
+
+IMPORTANT:  Remote Snap must be licensed on all systems configured for replication, and the controller module
+firmware must be compatible on all systems licensed for replication.
+
+
+Table 22  Diagnostics for replication setup: Creating a replication set (v2)
+
+ Answer   Possible reasons                  Actions
+
+ Yes       System functioning properly.         No action required.
+
+ No        Selected link type or port-to-link          •   Remote Replication mode: In the Configuration View panel, right-click the
+            connections are incorrect.                 remote system, and select Tools > Check Remote System Link. Click
+                                               Check Links to verify correct link type and remote host port-to-link
+                                                         connections.
+                                                         •   Local Replication mode: In the Configuration View panel, right-click the
+                                                                local system, and select Tools > Check Local System Link. Click Check
+                                                     Links to verify correct link type and local host port-to-link connections.
+
+ No      On controller enclosures with iSCSI host   If using CHAP (Challenge-Handshake Authentication Protocol), configure it as
+             interface ports, replication set creation   described in the SMU topics “Using the Replication Setup Wizard” or
+                fails due to use of CHAP.                 “Replicating a volume.”
+
+
+
+
+
+                                                                                           Isolating Remote Snap replication faults    63

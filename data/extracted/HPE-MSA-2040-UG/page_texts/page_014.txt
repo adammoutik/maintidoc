@@ -1,0 +1,55 @@
+MSA 2040 SAS controller module—rear panel components
+           Figure 6 shows host ports configured with 12 Gbit/s HD mini-SAS connectors.
+
+           1      5 6  7
+
+
+
+
+
+            2 3 4           8
+
+                1  HD mini-SAS ports: used for host connection              6   Service port 1 (used by service personnel only)
+
+            2   CLI port (USB - Type B)                                 7   Disabled button (used by engineering only)
+            3   Service port 2 (used by service personnel only)                  (Sticker shown covering the opening)
+          4   Reserved for future use                              8  SAS expansion port
+           5   Network port
+
+          Figure 6 MSA 2040 SAS controller module face plate (HD mini-SAS)
+
+
+         IMPORTANT:  See Connecting to the controller CLI port for information about enabling the controller enclosure USB
+         Type - B CLI port for accessing the CLI to perform initial configuration tasks.
+
+Drive enclosures
+
+            Drive enclosure expansion modules attach to MSA 2040 controller modules via the mini-SAS expansion port, allowing addition
+            of disk drives to the system. MSA 2040 controller enclosures support adding the 6 Gb drive enclosures described below.
+
+LFF drive enclosure — rear panel layout
+        MSA 2040 controllers support the MSA 2040 6 Gb 3.5" 12-drive enclosure shown below.
+
+       1        4 5 6 7      1
+
+              2
+
+              3
+
+
+
+                1   Power supplies (AC shown)                              5   Service port (used by service personnel only)
+
+            2   I/O module A                                       6  SAS In port
+
+            3   I/O module B                                          7  SAS Out port
+
+          4   Disabled button (used by engineering only)
+
+          Figure 7 LFF 12-drive enclosure: rear panel
+
+
+
+
+
+14    Components

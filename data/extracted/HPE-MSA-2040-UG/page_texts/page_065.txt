@@ -1,0 +1,68 @@
+Table 23  Diagnostics for replication setup: Replicating a volume (v2) (continued)
+
+          Answer   Possible reasons                  Actions
+
+          No       Network error occurred during            •   Review event logs for indicators of a specific fault in a replication data
+                         in-progress replication.                    path component. Follow any Recommended Actions.
+                                                                       •    In the Configuration View panel, right-click the secondary volume, and
+                                                                          select View > Overview to display the Replication Volume Overview table:
+                                                Check for replication interruption (suspended) status.
+                                                Check for inconsistent status.
+                                                Check for offline status.
+                                                                       •   Replications that enter the suspended state must be resumed manually.
+
+          No       Communication link is down.           See actions described in “Can you view information about remote links?”
+                                                          (page 60).
+
+        Can you view a replication image?
+
+         Table 24  Diagnostics for replication setup: Viewing a replication image
+
+          Answer   Possible reasons                  Actions
+
+            Yes       System functioning properly.         No action required.
+
+          No        Nonexistent replication image.            •    In the Configuration View panel, expand disk groups and subordinate
+                                                             volumes to reveal the existence of a replication image or images.
+                                                                       •     If a replication image has not been successfully created, use the SMU to
+                                                                      create one as described in the “Using Remote Snap to replicate volumes”
+                                                                        topic within the SMU Reference Guide.
+
+          No       Communication link is down.           See actions described in “Can you view information about remote links?”
+                                                          (page 60).
+
+        Can you view remote systems?
+
+         Table 25  Diagnostics for replication setup: Viewing a remote system
+
+          Answer   Possible reasons                  Actions
+
+            Yes       System functioning properly.         No action required.
+
+          No       Communication link is down.           See actions described in “Can you view information about remote links?”
+                                                          (page 60).
+
+Resolving voltage and temperature warnings
+
+                1.  Check that all of the fans are working by making sure the Voltage/Fan Fault/Service Required LED on each power
+              supply is off, or by using the SMU to check enclosure health status.
+
+
+               NOTE:  The shorthand v3 and v2 prefixes are used to distinguish between the product versions supported by MSA
+               2040 enclosures. General references to the SMU—that do not require version distinction—use the generic term.
+
+
+              v3: In the lower corner of the footer, overall health status of the enclosure is indicated by a health status icon. For
+               more information, point to the System tab and select View System to see the System panel. You can select from
+                   Front, Rear, and Table views on the System panel. If you hover over a component, its associated metadata and
+                   health status displays onscreen.
+              v2: In the Configuration View panel, right-click the enclosure and select View > Overview to view the health
+                   status of the enclosure and its components. The Enclosure Overview page enables you to see information about
+                 each enclosure and its physical components in front, rear, and tabular views—using graphical or tabular
+                  presentation—allowing you to view the health status of the enclosure and its components.
+
+
+
+
+
+                                                                                       Resolving voltage and temperature warnings    65

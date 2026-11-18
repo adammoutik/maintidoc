@@ -1,0 +1,4 @@
+0,1,2
+Answer,Possiblereasons,Actions
+"Yes andthe , Online/Activity LEDisoff .",Thediskdriveisoffline Apredictive . failurealertmayhavebeenreceivedfor thisdevice .,• Check the event log for specific information regarding the fault . • Isolate the fault . • Contact an authorized service provider for assistance .
+"Yes andthe , Online/Activity LEDisblinking .","Thediskdriveisactive butapredictive , failurealertmayhavebeenreceivedfor thisdevice .",• Check the event log for specific information regarding the fault . • Isolate the fault . • Contact an authorized service provider for assistance .

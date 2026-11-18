@@ -1,0 +1,21 @@
+{
+  "document_id": "DELL-MD3800F-OM",
+  "title": "Dell PowerVault MD3800f / MD3820f Storage Arrays Owner's Manual (36 pages — Voyants & Maintenance FRU)",
+  "version": "v1.4",
+  "sha256": "6f3bb922afa5a9a07c8b6daffba6fa134425cbb2120339130c1740f8b5c4455c",
+  "equipment_type": "DELL-POWERVAULT",
+  "allowed_groups": [
+    "tech_n2",
+    "supervisor",
+    "admin"
+  ],
+  "language": "en",
+  "page_count": 36,
+  "num_texts": 75,
+  "num_tables": 4,
+  "num_images": 6,
+  "num_ocr_elements": 6,
+  "source_filename": "Dell_PowerVault_MD3800f_Owners_Manual.pdf",
+  "source_url": "https://www.hp-pro.net/netcat_files/301/776/Obzor_Dell_PowerVault_MD3800f_and_MD3820f.pdf",
+  "ingested_at": "2026-11-10T04:04:54.489940+00:00"
+}

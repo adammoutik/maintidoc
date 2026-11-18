@@ -1,0 +1,46 @@
+0,1
+,Cablingforreplication 37 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,Hostportsandreplication 37 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,Updatingfirmware 41 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5,Connecting to the controller CLI port 42 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,Devicedescription 42 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,PreparingaLinuxcomputerbeforecablingtotheCLIport 42 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,DownloadingadevicedriverforWindowscomputers 42 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,ObtainingIPvalues 42 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,SettingnetworkportIPaddressesusingDHCP 42 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,SettingnetworkportIPaddressesusingtheCLIportandcable 43 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,Using the CLI port and cable—known issues on Windows 46 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,Problem 46 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,Workaround 46 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6,Basic operation 47 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,AccessingtheSMU 47 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,Configuringandprovisioningthestoragesystem 47 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7,Troubleshooting 48 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,USBCLIportconnection 48 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,Faultisolationmethodology 48 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,Basicsteps 48 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,Optionsavailableforperformingbasicsteps 48 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,Performingbasicsteps 49 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,Iftheenclosuredoesnotinitialize 50 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,CorrectingenclosureIDs 50 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,StoppingI/O 50 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,Diagnosticsteps 51 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,IstheenclosurefrontpanelFault/ServiceRequiredLEDamber? 51 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,IstheenclosurerearpanelFRUOKLEDoff? 52 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,IstheenclosurerearpanelFault/ServiceRequiredLEDamber? 52 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,ArebothdiskdrivemoduleLEDsoff(Online/ActivityandFault/UID)? 52 . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,IsthediskdrivemoduleFault/UIDLEDblinkingamber? 52 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,IsaconnectedhostportHostLinkStatusLEDoff? 53 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,IsaconnectedportExpansionPortStatusLEDoff? 53 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,IsaconnectedportNetworkPortLinkStatusLEDoff? 54 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,IsthepowersupplyInputPowerSourceLEDoff? 54 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,IsthepowersupplyVoltage/FanFault/ServiceRequiredLEDamber? 54 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,Controller failure in a single-controller configuration 54 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,"Ifthecontrollerhasfailedordoesnotstart istheCacheStatusLEDon/blinking? 55 , . . . . . . . . . . . . . . . . . ."
+,Transportingcache 55 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,Isolating a host -side connection fault 55 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,Host -side connection troubleshooting featuring host ports with SFPs 55 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,Host -side connection troubleshooting featuring SAS host ports 56 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,Isolatingacontrollermoduleexpansionportconnectionfault 57 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,IsolatingRemoteSnapreplicationfaults 58 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+,Cablingforreplication 58 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .

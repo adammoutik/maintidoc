@@ -1,0 +1,59 @@
+Two servers/one HBA per server/dual path
+
+
+         MSA 2040 SAN
+
+
+                    Server 1                                                                                           Server 2
+
+
+
+
+
+         MSA 2040 SAS
+
+                    Server 1                                                                                           Server 2
+
+
+
+
+
+          Figure 21 Connecting hosts: direct attach—two servers/one HBA per server/dual path
+
+         Four servers/one HBA per server/dual path
+
+         MSA 2040 SAN
+
+                    Server 1                                                                                          Server 2
+
+
+
+
+
+                    Server 3                                                                                          Server 4
+
+
+
+
+
+         MSA 2040 SAS
+
+                    Server 1                                                                                           Server 2
+
+
+
+
+
+                    Server 3                                                                                          Server 4
+
+
+
+
+
+          Figure 22 Connecting hosts: direct attach—four servers/one HBA per server/dual path
+
+
+
+
+
+34    Connecting hosts

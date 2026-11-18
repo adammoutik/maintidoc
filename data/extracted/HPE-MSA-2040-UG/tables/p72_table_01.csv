@@ -1,0 +1,12 @@
+0,1,2
+Online/Activity(green),Fault/UID(amber/blue),Description
+On,Off,"Normaloperation Thediskdriveisonline butitisnotcurrently . , active ."
+Blinkingirregularly,Off,Thediskdriveisactiveandoperatingnormally .
+Off,Amber;blinkingregularly (1Hz),Offline: the disk is not being accessed A predictive failure alert may . havebeenreceivedforthisdevice Furtherinvestigationisrequired . .
+On,Amber;blinkingregularly (1Hz),Online: possible I/O activity A predictive failure alert may have . beenreceivedforthisdevice Furtherinvestigationisrequired . .
+Blinkingirregularly,Amber;blinkingregularly (1Hz),"Thediskdriveisactive butapredictivefailurealertmayhavebeen , receivedforthisdisk Furtherinvestigationisrequired . ."
+Off,Amber;solid1,Offline: no activity A failure or critical fault condition has been . identifiedforthisdisk .
+Off,Blue;solid,Offline:thediskdrivehasbeenselectedbyamanagement applicationsuchastheSMU .
+Onorblinking,Blue;solid,"ThecontrollerisdrivingI/Otothedisk andithasbeenselectedby , amanagementapplicationsuchastheSMU ."
+Blinkingregularly(1Hz),Off,CAUTION: Do not remove the disk drive Removing a . diskmayterminatethecurrentoperationandcausedata loss Thediskisreconstructing . .
+Off,Off,"Eitherthereisnopower thedriveisoffline orthedriveisnot , , configured ."

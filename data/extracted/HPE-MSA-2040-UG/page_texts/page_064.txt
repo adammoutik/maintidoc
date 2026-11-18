@@ -1,0 +1,64 @@
+Table 22  Diagnostics for replication setup: Creating a replication set (v2) (continued)
+
+          Answer   Possible reasons                  Actions
+
+          No        Unable to select the replication mode     •   Review event logs (in the Configuration View panel, right-click the remote
+                         (Local or Remote)?1                         system, and select View > Event Log) for indicators of a specific fault in a
+                                                                  host or replication data path component. Follow any Recommended
+                                                                        Actions.
+                                                                       •   Local Replication mode replicates to a secondary volume residing in the
+                                                                               local storage system.
+                                                 Verify valid links.
+                                                    On dual-controller systems, verify that A ports can access B ports on
+                                                                      the partner controller, and vice versa.
+                                                 Verify existence of either a replication-prepared volume of the same
+                                                                               size as the master volume, or a disk group with sufficient unused
+                                                                               capacity.
+                                                                       •   Remote Replication mode replicates to a secondary volume residing in an
+                                                               independent storage system:
+                                                 Verify selection of valid remote disk group.
+                                                 Verify selection of valid remote volume on the disk group.
+                                                 Verify valid IP address of remote system network port.
+                                                 Verify user name with Manage role on remote system.
+                                                 Verify user password on remote system.
+
+
+                                                         NOTE:    If the remote system has not been added, it cannot be selected.
+
+
+          No        Unable to select the secondary volume   •   Review event logs for indicators of a specific fault in a replication data
+                         (the destination volume on the disk         path component. Follow any Recommended Actions.
+                      group to which you will replicate data     •   Verify valid specification of the secondary volume according to either of
+                      from the primary volume)?1                 the following criteria:
+                                                 Creation of new volume on the disk group
+                                                 Selection of replication-prepared volume
+
+          No       Communication link is down.           See actions described in “Can you view information about remote links?”
+                                                          (page 63).
+
+                          1 After ensuring valid licensing, valid cabling connections, and network availability, create the replication set using the Wizards > Replication Setup
+                Wizard.
+
+        Can you replicate a volume?
+
+         Table 23  Diagnostics for replication setup: Replicating a volume (v2)
+
+          Answer   Possible reasons                  Actions
+
+            Yes       System functioning properly.         No action required.
+
+          No       Remote Snap is not licensed on each     See actions described in “Can you successfully use the Remote Snap feature?”
+                           controller enclosure used for replication.  (page 62).
+
+          No        Nonexistent replication set.               •   Determine existence of primary or secondary volumes.
+                                                                       •     If a replication set has not been successfully created, use the Replication
+                                                              Setup Wizard to create one.
+                                                                       •   Review event logs (in the Configuration View panel, right-click the
+                                                                   system, and select View > Event Log) for indicators of a specific fault in a
+                                                                            replication data path component. Follow any Recommended Actions.
+
+
+
+
+
+64    Troubleshooting

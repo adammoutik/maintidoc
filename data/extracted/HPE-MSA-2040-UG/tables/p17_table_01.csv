@@ -1,0 +1,11 @@
+0,1,2
+Step,Task,Wheretofindprocedure
+1 .,"Installthecontrollerenclosureandoptional driveenclosuresintherack andattachear , caps .",Seetherackinginstructionsposter .
+2 .,ConnectthecontrollerenclosureandLFF/SFF driveenclosures .,See“Connectingcontrolleranddriveenclosures”(page18) .
+3 .,Connectpowercords .,Seethequickstartinstructions .
+4 .,Testenclosureconnections .,See“Testingenclosureconnections”(page26) .
+5 .,Installrequiredhostsoftware .,See“Hostsystemrequirements”(page30) .
+6 .,Connectdatahosts .,"See“Connectingtheenclosuretodatahosts”(page30) . IfusingtheoptionalRemoteSnapfeature alsosee , “Connectingtwostoragesystemstoreplicatevolumes” (page36) ."
+7 .,Connectremotemanagementhosts .,See“Connectingremotemanagementhosts”(page35) .
+8 .,ObtainIPvaluesandsetmanagementportIP propertiesonthecontrollerenclosure .,See“ObtainingIPvalues”(page42) . See“ConnectingtothecontrollerCLIport”(page42);with LinuxandWindowstopics .
+9 .,Performinitialconfigurationtasks1 : • Sign in to the web -based Storage ManagementUtility(SMU) . • Initiallyconfigureandprovisionthestorage systemusingtheSMU .,Topicsbelowcorrespondtobulletsatleft: See“GettingStarted”intheHPEMSA1040/2040SMU ReferenceGuide . See“ConfiguringtheSystem”and“ProvisioningtheSystem” topics(SMUReferenceGuideoronlinehelp) .

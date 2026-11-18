@@ -1,0 +1,4 @@
+0,1,2
+Answer,Possiblereasons,Actions
+No,Networkerroroccurredduring in-progress replication .,"• Revieweventlogsforindicatorsofaspecificfaultinareplicationdata pathcomponent FollowanyRecommendedActions . . • In the Configuration View panel , right-click the secondary volume , and selectView>OverviewtodisplaytheReplicationVolumeOverviewtable:  Checkforreplicationinterruption(suspended)status .  Checkforinconsistentstatus .  Checkforofflinestatus . • Replications that enter the suspended state must be resumed manually ."
+No,Communicationlinkisdown .,Seeactionsdescribedin“Canyouviewinformationaboutremotelinks?” (page60) .

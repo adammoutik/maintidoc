@@ -1,0 +1,16 @@
+[Tableau Page 71 — MSA 2040 Array LFF or supported 12-drive expansion enclosure]
+|   LED | Description              | Definition                                                                                                                                                                                                                     |
+|------:|:-------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|     1 | EnclosureID              | Green — On Enablesyoutocorrelatetheenclosurewithlogicalviewspresentedby managementsoftware SequentialenclosureIDnumberingofcontroller . enclosuresbeginswiththeinteger1 TheenclosureIDforanattacheddriv . enclosureisnonzero . |
+|     2 | DiskdriveOnline/Activity | See“DiskdriveLEDs”(page72) .                                                                                                                                                                                                   |
+|     3 | DiskdriveFault/UID       | See“DiskdriveLEDs”(page72) .                                                                                                                                                                                                   |
+|     4 | UnitIdentification(UID)  | Blue Identified — . Off — Identity LED off .                                                                                                                                                                                   |
+|     5 | Heartbeat                | Green — The enclosure is powered on with at least one power supply operatingnormally . Off — Both power supplies are off; the system is powered off .                                                                          |
+|     6 | FaultID                  | Amber — Fault condition exists . The event has been identified , but the problemneedsattention . Off — No fault condition exists .                                                                                             |
+
+- LED: 1 ; Description: EnclosureID ; Definition: Green — On Enablesyoutocorrelatetheenclosurewithlogicalviewspresentedby managementsoftware SequentialenclosureIDnumberingofcontroller . enclosuresbeginswiththeinteger1 TheenclosureIDforanattacheddriv . enclosureisnonzero .
+- LED: 2 ; Description: DiskdriveOnline/Activity ; Definition: See“DiskdriveLEDs”(page72) .
+- LED: 3 ; Description: DiskdriveFault/UID ; Definition: See“DiskdriveLEDs”(page72) .
+- LED: 4 ; Description: UnitIdentification(UID) ; Definition: Blue Identified — . Off — Identity LED off .
+- LED: 5 ; Description: Heartbeat ; Definition: Green — The enclosure is powered on with at least one power supply operatingnormally . Off — Both power supplies are off; the system is powered off .
+- LED: 6 ; Description: FaultID ; Definition: Amber — Fault condition exists . The event has been identified , but the problemneedsattention . Off — No fault condition exists .

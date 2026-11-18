@@ -1,0 +1,4 @@
+0,1,2
+LED Description,,Definition
+1 InputSource,PowerGood,Green — Power is on and input voltage is normal . Off — Power is off or input voltage is below the minimum threshold .
+2 Voltage/Fan,Fault/ServiceRequired,Amber — Output voltage is out of range or a fan is operating below the minimumrequiredRPM . Off — Output voltage is normal .

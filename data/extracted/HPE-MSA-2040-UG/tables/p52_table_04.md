@@ -1,0 +1,6 @@
+[Tableau Page 52 — Is the enclosure rear panel FRU OK LED off?]
+| Answer                                      | Possiblereasons            | Actions                                                                                                                                                       |
+|:--------------------------------------------|:---------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| No butthe , Online/Activity LEDisblinking . | Thediskdriveisrebuilding . | Noactionrequired . CAUTION: Donotremoveadiskdrivethatis reconstructing Removingareconstructingdiskdrivemight . terminatethecurrentoperationandcausedataloss . |
+
+- Answer: No butthe , Online/Activity LEDisblinking . ; Possiblereasons: Thediskdriveisrebuilding . ; Actions: Noactionrequired . CAUTION: Donotremoveadiskdrivethatis reconstructing Removingareconstructingdiskdrivemight . terminatethecurrentoperationandcausedataloss .

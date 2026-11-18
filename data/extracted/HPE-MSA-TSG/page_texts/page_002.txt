@@ -1,0 +1,62 @@
+To reduce the impact on system performance, perform         Note key settings using the SMU: Consult the SMU
+all maintenance tasks during periods of low system             guide for your model to determine how to obtain these
+activity or during a system maintenance window.                  settings.
+
+The following illustration shows controller module
+                                            NTP settings:locations.
+
+                                                    System information (name, contact, location, and
+                                                                      description):
+
+                                                       User information:
+
+                                                          Email notification settings:
+
+ 1. Controller module A      2. Controller module B         SNMP notification settings:
+
+                                                              syslog notification settings:
+    NOTE:
+      Illustrations in this document show generic               Scheduled tasks:
+     representations of modules and enclosures;
+     procedures are the same for all modules shipped          Hosts (IDs and names):
+      with this document.
+                                                                   Specific host (IDs, names, and mappings):
+
+
+                                                          For more information regarding these settings, see the
+Verifying module failure                                  applicable MSA SMU documentation at: http://
+                                                       www.hpe.com/info/storage/docs.
+Before replacing the module, look at the event log,
+system management utilities, and device LEDs, to
+confirm that the module has failed.
+                                                Partner Firmware Update (dual-controller
+Table 1: LED descriptions
+                                                configurations only)
+
+ Module LED Description                                       In a dual-controller configuration, the Partner Firmware
+                                                   Update option ensures that both controllers have the
+ FRU OK        •  Solid Green = Module is operating          most recent version. For controller replacement on an
+                  normally                       MSA P2000 array, Hewlett Packard Enterprise
+                    •  Blink = System is starting up              recommends disabling this feature to avoid
+                    •  Off = Module is not operating                  unintentionally changing the firmware on the controller
+                  normally                                    not being replaced. For all other MSA arrays Hewlett
+                                                       Packard Enterprise recommends leaving this setting
+ Fault/Service  •  Solid Amber = Fault condition               enabled during controller replacement.
+ Required
+                    •  Blinking Amber = Hardware-                   After both controllers are running the desired firmware
+                   controlled power-up or cache flush/           version, Hewlett Packard Enterprise recommends
+                   restore error                                enabling this feature for future firmware upgrades. For
+                    •  Off = No fault conditions                     the MSA2040/1040 and MSA2050/1050 arrays, it is
+                                                                  highly recommended to have this setting enabled at all
+                                                                 times.
+
+                                                       To view or change the current Partner Firmware
+Recording configuration settings                                                   Update setting.
+As a best practice, record system settings before                     •   In the MSA 1050/2050 SMU: In the system topic,
+replacing a controller module.                                       select Action > Update Firmware. The Update
+
+
+
+
+
+                                            Page 2

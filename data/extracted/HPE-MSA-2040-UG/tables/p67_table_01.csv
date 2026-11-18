@@ -1,0 +1,8 @@
+0,1,2,3,4
+Description,Normaloperating range,Warningoperating range,Criticaloperating range,Shutdownvalues
+CPUtemperature,3C 88C –,"0C 3C – , 88C 90C –",>90C,0C 100C
+FPGAtemperature,3C 97C –,"0C 3C – , 97C 100C –",None,0C 105C
+Onboardtemperature1,0C 70C –,None,None,None
+Onboardtemperature2,0C 70C –,None,None,None
+Onboardtemperature3 (Capacitortemperature),0C 70C –,None,None,None
+CMtemperature,5C 50C –,"5°C , 50°C","0C , 55C",None

@@ -1,0 +1,62 @@
+Controller A               1A                   1A                 Controller A
+
+
+                                   Controller B                1B                     1B                 Controller B
+
+                                     Out            2A                   2A 2    P1      1        In                                                                  P2
+
+                                                                                                        P1  P2
+                                                                          2B                                             In  Out            2B
+
+
+                                                                                                        P1  P2                                                                      3A 2
+                                             In  Out            3A      1
+                                                                                                        P1  P2                                                                          3B
+
+                                             In  Out            3B
+
+                                                                                                        P1  P2                                                                  4A 2
+      1              In  Out           4A                   4B                  P1  P2
+
+                                             In  Out            4B
+                                                                                                        P1  P2                                                                      5A 2
+
+                                                                                                        P1  P2
+                                                                          5B
+      1              In  Out            5A
+
+                                                                                                        P1  P2                                             In  Out            5B                   6A 2
+
+                                                                                                        P1  P2
+                                                                        6B
+
+                                             InIn  Out      1                          6A
+                                                                                                         P1  P2                                                                      7A 2
+                                             In  Out            6B
+                                                                                                        P1  P2
+                                                                          7B
+
+
+
+                                                                                                        P1  P2      1              In  Out            7A                  8A 2
+
+                                             In  Out            7B                                            P1  P2                                                                       8B
+
+
+
+                                                                                           Note:
+      1              In  Out           8A                     The maximum number of supported drive
+                                                                                          enclosures (7) may require purchase of
+                                                                                                additional longer cables.
+                                             In  Out            8B
+                                                                                          Drive enclosure IOM face plate key:
+                       1 = LFF 12-drive enclosure
+                       2 = SFF 25-drive enclosure
+
+          Figure 14 Fault-tolerant cabling connections showing maximum number of enclosures of same type
+
+
+
+
+
+24     Installing the enclosures

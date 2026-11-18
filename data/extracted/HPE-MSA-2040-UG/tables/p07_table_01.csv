@@ -1,0 +1,41 @@
+0,1
+1,MSA2040ArraySFFenclosure:frontpanel 11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2,MSA 2040 Array LFF or supported 12 -drive enclosure: front panel 11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3,MSA2040Array:rearpanel 12 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4,MSA2040SANcontrollermodulefaceplate(FCor10GbEiSCSI) 13 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5,MSA 2040 SAN controller module face plate (1 Gb RJ -45) 13 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6,MSA 2040 SAS controller module face plate (HD mini -SAS) 14 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7,LFF 12 -drive enclosure: rear panel 14 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8,MSA2040CompactFlashmemorycard 15 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9,CablingconnectionsbetweentheMSA2040controllerandasingledriveenclosure 20 . . . . . . . . . . . . . . . .
+10,CablingconnectionsbetweentheMSA2040controllerandasingledriveenclosure 20 . . . . . . . . . . . . . . . .
+11,CablingconnectionsbetweenMSA2040controllersandLFFdriveenclosures 21 . . . . . . . . . . . . . . . . . . . . . . .
+12,CablingconnectionsbetweenMSA2040controllersandSFFdriveenclosures 22 . . . . . . . . . . . . . . . . . . . . . .
+13,CablingconnectionsbetweenMSA2040controllersanddriveenclosuresofmixedmodeltype 23 . . . . . .
+14,Fault -tolerant cabling connections showing maximum number of enclosures of same type 24 . . . . . . . . . .
+15,Cablingconnectionsshowingmaximumenclosuresofmixedmodeltype 25 . . . . . . . . . . . . . . . . . . . . . . . . . . .
+16,ACpowersupply 27 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+17,DCandACpowersupplieswithpowerswitch 28 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+18,DC power cable featuring sectioned D -shell and lug connectors 28 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+19,Connecting hosts: direct attach —one server/one HBA/single path 33 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+20,Connecting hosts: direct attach —one server/one HBA/dual path 33 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+21,Connecting hosts: direct attach —two servers/one HBA per server/dual path 34 . . . . . . . . . . . . . . . . . . . . . . .
+22,Connecting hosts: direct attach —four servers/one HBA per server/dual path 34 . . . . . . . . . . . . . . . . . . . . . . .
+23,Connecting hosts: switch attach —two servers/two switches 35 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+24,Connecting hosts: switch attach —four servers/multiple switches/SAN fabric 35 . . . . . . . . . . . . . . . . . . . . . . . .
+25,ConnectingtwostoragesystemsforRemoteSnap:oneserver/twoswitches/onelocation 37 . . . . . . . . . . .
+26,ConnectingtwostoragesystemsforRemoteSnap:multipleservers/oneswitch/onelocation 38 . . . . . . . .
+27,ConnectingtwostoragesystemsforRemoteSnap:multipleservers/switches/onelocation 38 . . . . . . . . . .
+28,ConnectingtwostoragesystemsforRemoteSnap:multipleservers/switches/twolocations 39 . . . . . . . . .
+29,ConnectingtwostoragesystemsforRemoteSnap:multipleservers/SANfabric/twolocations 40 . . . . . . .
+30,ConnectingaUSBcabletotheCLIport 43 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+31,LEDs:MSA2040ArraySFFenclosurefrontpanel 70 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+32,LEDs:MSA2040ArrayLFFenclosurefrontpanel 71 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+33,LEDs: Disk drive combinations enclosure front panel 72 — . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+34,MSA2040SANArray:rearpanel 73 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+35,LEDs:MSA2040SANcontrollermodule(FCand10GbESFPs) 74 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+36,LEDs: MSA 2040 SAN controller module (1 Gb RJ -45 SFPs) 75 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+37,LEDs:MSA2040SAScontrollermodule 76 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+38,LEDs:MSA2040Storagesystemenclosurepowersupplymodules 77 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+39,"LEDs: MSA 2040 6 Gb 3 .5"" 12 -drive enclosure rear panel 78 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+40,InstallaqualifiedSFPoption 84 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .

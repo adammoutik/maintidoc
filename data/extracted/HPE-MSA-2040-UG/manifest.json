@@ -1,0 +1,22 @@
+{
+  "document_id": "HPE-MSA-2040-UG",
+  "title": "HPE Modular Smart Array (MSA) 2040 User Guide (90 pages — Schémas, Câblage & Tableaux LED)",
+  "version": "v2.1",
+  "sha256": "482dc8e0d6918efe6643e49487409814aefb075803e861505f95a773ccd1e6e7",
+  "equipment_type": "HPE-MSA",
+  "allowed_groups": [
+    "tech_n1",
+    "tech_n2",
+    "supervisor",
+    "admin"
+  ],
+  "language": "en",
+  "page_count": 90,
+  "num_texts": 308,
+  "num_tables": 48,
+  "num_images": 1,
+  "num_ocr_elements": 1,
+  "source_filename": "HPE_MSA_2040_User_Guide.pdf",
+  "source_url": "http://maraelite.shoprenter.hu/custom/maraelite/image/data/PDF/HP/MSA2040/MSA2040_user_guide-min.pdf",
+  "ingested_at": "2026-11-10T04:04:26.808741+00:00"
+}

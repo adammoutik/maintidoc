@@ -1,0 +1,12 @@
+0,1,2
+LED,Description,Definition
+1,Host6/12GbSAS1 LinkStatus,Off — No link detected . Green — The port is connected and the link is up .
+2,Host6/12GbSAS1 LinkActivity,Off The link is idle — . Blinking green — The link has I/O activity .
+3,NetworkPortLink ActiveStatus2,"Off — The Ethernet link is not established , or the link is down . Green — The Ethernet link is up (applies to all negotiated link speeds) ."
+4,NetworkPortLinkSpeed2,Off — Link is up at 10/100base-T negotiated speeds . Amber — Link is up and negotiated at 1000base-T .
+5,OKtoRemove,Off — The controller module is not prepared for removal . Blue The controller module is prepared for removal — .
+6,UnitLocator,Off Normal operation — . Blinking white Physically identifies the controller module — .
+7,FRUOK,Off — Controller module is not OK . Blinking green — System is booting . Green — Controller module is operating normally .
+8,Fault/ServiceRequired,Amber — A fault has been detected or a service action is required . Blinking amber — Hardware-controlled power-up or a cache flush or restore error .
+9,CacheStatus,"Green — Cache contains unwritten data and operation is normal . The unwritten informationcanbelogordebugdatathatremainsinthecache soaGreencachestatus , LEDdoesnot byitself indicatethatanyuserdataisatriskorthatanyactionis , , necessary . Off — In a working controller , cache is clean (contains no unwritten data) . Thisisanoccasionalconditionthatoccurswhilethesystemisbooting . Blinking green — A CompactFlash flush or cache self -refresh is in progress , indicating cacheactivity . SeealsoCacheStatusLEDdetails ."
+10,ExpansionPortStatus,Off — The port is empty or the link is down . On — The port is connected and the link is up .

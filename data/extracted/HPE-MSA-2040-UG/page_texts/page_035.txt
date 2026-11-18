@@ -1,0 +1,68 @@
+Connecting switch attach configurations
+Dual controller configuration
+       Two servers/two switches
+
+         MSA 2040 SAN
+                                   Server 1                                                               Server 2
+
+
+
+
+
+                   Switch A                                                                                              Switch B
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               6Gb/s   SAS
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               6Gb/s   SAS
+
+
+
+          Figure 23 Connecting hosts: switch attach—two servers/two switches
+         Four servers/multiple switches/SAN fabric
+
+         MSA 2040 SAN
+
+
+
+
+
+                             Server 1                                                                           Server 2
+
+
+
+                                                    SAN
+
+
+                             Server 3                                                                          Server 4
+
+
+
+
+          Figure 24 Connecting hosts: switch attach—four servers/multiple switches/SAN fabric
+Connecting remote management hosts
+         The management host directly manages systems out-of-band over an Ethernet network.
+
+                1.  Connect an RJ-45 Ethernet cable to the network management port on each MSA 2040 controller.
+             2.  Connect the other end of each Ethernet cable to a network that your management host can access (preferably on the
+            same subnet).
+
+
+         NOTE:  Connections to this device must be made with shielded cables—grounded at both ends—with metallic RFI/EMI
+           connector hoods, in order to maintain compliance with NEBS and FCC Rules and Regulations.
+
+
+
+         NOTE:  Access via HTTPS and SSH is enabled by default, and access via HTTP and Telnet is disabled by default.
+
+
+
+
+
+                                                                                        Connecting remote management hosts    35

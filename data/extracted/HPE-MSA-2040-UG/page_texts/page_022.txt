@@ -1,0 +1,57 @@
+Controller A                 1A                     1A                Controller A
+
+
+                               Controller B                  1B                       1B                Controller B
+
+
+
+                                 P2                                                            P2
+                            P1                  2A                        2A             P1
+
+                                 P1  P2           2B                         2B                  P1  P2
+
+
+
+                                 P1  P2
+                                            3A                        3A             P1           P2
+
+                                 P1  P2           3B                         3B                  P1  P2
+
+
+
+                                 P1  P2
+                                         4A                      4A             P1           P2
+
+                                 P1  P2          4B                        4B                  P1  P2
+
+
+
+                                 P1  P2
+                                            5A                        5A             P1           P2
+
+                                 P1  P2           5B                         5B                  P1  P2
+
+
+
+                          Fault-tolerant cabling                                                        Straight-through cabling
+
+          Figure 12 Cabling connections between MSA 2040 controllers and SFF drive enclosures
+
+         The figure above provides sample diagrams reflecting cabling of MSA 2040 controller enclosures and D2700 6 Gb drive
+            enclosures.
+
+         The diagram at left shows fault-tolerant cabling of a dual-controller enclosure and D2700 6 Gb drive enclosures featuring
+           dual-expansion modules. Controller module 1A is connected to expansion module 2A, with a chain of connections
+           cascading down (blue). Controller module 1B is connected to the lower expansion module (5B), of the last drive enclosure,
+           with connections moving in the opposite direction (green). Fault-tolerant cabling allows any drive enclosure to fail—or be
+         removed—while maintaining access to other enclosures.
+
+         The diagram at right shows the same storage components connected using straight-through cabling. Using this method,
+                  if a drive enclosures fails, the enclosures that follow the failed enclosure in the chain are no longer accessible until the
+             failed enclosure is repaired or replaced.
+
+
+
+
+
+22      Installing the enclosures

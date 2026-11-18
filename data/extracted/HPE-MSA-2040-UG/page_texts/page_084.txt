@@ -1,0 +1,68 @@
+D   SFP option for host ports
+
+Locate the SFP transceivers
+
+          Locate the qualified SFP options for your MSA 2040 SAN controller module within your product ship kit. You can also
+           obtain the part numbers using the QuickSpecs.
+
+
+         IMPORTANT:  See the HPE MSA 2040 SAN Storage array and iSCSI SFPs Read This First document for important
+           information pertaining to iSCSI SFPs.
+
+
+         The SFP transceiver (SFP) should look similar to the generic SFP shown in the figure below. Follow the guidelines
+           provided in “Electrostatic discharge” (page 83) when installing an SFP.
+
+
+
+
+
+                                                                                                PORT 1
+                Controller module face plate                              PORT 2
+                                                                                                                          PORT 3
+                                                                                                                                  PORT 4
+
+                                                                                                                                                        CLI    SERVICE−2  CLI                                                                          6Gb/s
+                                                                                                                                                                                                               ACT
+                                                                                                                                                                                                                                                                     LINK   SERVICE−1                    CACHE
+
+                                       Target host port                                                                                                           DIRTY
+
+
+                                                                                                                                                                                                                                                                                                                         LINK
+
+
+
+                                                                 PORT 2
+
+                                                                                                                                       Installed SFP
+                                                                                                                            (actuator closed)
+                                                                                                   PORT 2
+
+              Align SFP for installation
+              (plug removed/actuator open)
+                                                                                 Fibre-optic interface cable
+          Figure 40 Install a qualified SFP option
+
+
+           TIP:  See the “Configuring host ports” topic within the SMU Reference Guide for information about configuring
+        MSA 2040 SAN host ports with host interface protocols of the same type or a combination of types. Also see “Using the
+           CLI port and cable—known issues on Windows” (page 46).
+
+
+Install an SFP transceiver
+
+           For each target MSA 2040 SAN host port, perform the following procedure to install an SFP. Refer to the figure above
+         when performing the steps.
+
+                1.  Orient the SFP as shown above, and align it for insertion into the target host port.
+
+            The SFP should be positioned such that the actuator pivot-hinge is on top.
+             2.   If the SFP has a plug, remove it before installing the transceiver. Retain the plug.
+              3.  Flip the actuator open as shown in the figure (near the left detail view).
+
+
+
+
+
+84    SFP option for host ports

@@ -1,0 +1,8 @@
+[Tableau Page 52 — Is the enclosure rear panel FRU OK LED off?]
+| Answer        | Possiblereasons                                                    | Actions                                                                                                                                                                   |
+|:--------------|:-------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| No (blinking) | Systemfunctioningproperly . Systemisbooting .                      | Noactionrequired . Waitforsystemtoboot .                                                                                                                                  |
+| Yes           | Thecontrollermoduleisnotpoweredon . Thecontrollermodulehasfailed . | • Checkthatthecontrollermoduleisfullyinsertedandlatchedin place andthattheenclosureispoweredon , . • Check the event log for specific information regarding the failure . |
+
+- Answer: No (blinking) ; Possiblereasons: Systemfunctioningproperly . Systemisbooting . ; Actions: Noactionrequired . Waitforsystemtoboot .
+- Answer: Yes ; Possiblereasons: Thecontrollermoduleisnotpoweredon . Thecontrollermodulehasfailed . ; Actions: • Checkthatthecontrollermoduleisfullyinsertedandlatchedin place andthattheenclosureispoweredon , . • Check the event log for specific information regarding the failure .

@@ -1,0 +1,13 @@
+0,1,2,3,4,5
+= FC LEDs 2 3 4 6 8 9 : =iSCSILEDs,,,,,
+D,Description,Definition,,,
+,Notusedinexample1,TheFCSFPisnotshowinthisexample[seeFigure35(page74)] .,,,
+,"Host1GbiSCSI2 ,3 LinkStatus/ LinkActivity",Off — No link detected . Green — The port is connected and the link is up; or the link has I/O or replication activity .,,,
+,NetworkPortLink ActiveStatus4,"Off — The Ethernet link is not established , or the link is down . Green — The Ethernet link is up (applies to all negotiated link speeds) .",,,
+,NetworkPortLinkSpeed4,Off — Link is up at 10/100base-T negotiated speeds . Amber — Link is up and negotiated at 1000base-T .,,,
+,OKtoRemove,Off — The controller module is not prepared for removal . Blue The controller module is prepared for removal — .,,,
+,UnitLocator,Off Normal operation — . Blinking white Physically identifies the controller module — .,,,
+,FRUOK,Off — Controller module is not OK . Blinking green — System is booting . Green — Controller module is operating normally .,,,
+,Fault/ServiceRequired,Amber — A fault has been detected or a service action is required . Blinking amber — Hardware-controlled power-up or a cache flush or restore error .,,,
+,CacheStatus,"Green — Cache contains unwritten data and operation is normal . The unwritten informationcanbelogordebugdatathatremainsinthecache soaGreencachestatus , LEDdoesnot byitself indicatethatanyuserdataisatriskorthatanyactionis , , necessary . Off — In a working controller , cache is clean (contains no unwritten data) . Thisisanoccasionalconditionthatoccurswhilethesystemisbooting . Blinking green — A CompactFlash flush or cache self -refresh is in progress , indicating cacheactivity . SeealsoCacheStatusLEDdetails .",,,
+,ExpansionPortStatus,Off — The port is empty or the link is down . On — The port is connected and the link is up .,,,

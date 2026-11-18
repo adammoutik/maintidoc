@@ -1,0 +1,59 @@
+Controller A                1A                    1A                 Controller A
+
+
+                    Controller B                 1B                     1B                 Controller B
+
+
+
+
+                         Out                                                           Out                                      2A                 2A                       In                                                                                In
+
+                             In  Out             2B                   2B                          In  Out
+
+
+
+                                                                                                                In  Out
+                             In  Out
+                                      3A                 3A
+
+                             In  Out             3B                   3B                          In  Out
+
+
+
+                                                                                                                In  Out
+                             In  Out
+                                    4A4A                4A
+
+
+                             In  Out                                                                          In  Out                                      4B                 4B
+
+
+
+                                                                                                                In  Out
+                             In  Out
+                                      5A5A                 5A
+
+
+                             In  Out                                                                          In  Out                                        5B                   5B
+
+
+
+                Fault-tolerant cabling                                                   Straight-through cabling
+
+Figure 11 Cabling connections between MSA 2040 controllers and LFF drive enclosures
+
+The diagram at left (above) shows fault-tolerant cabling of a dual-controller enclosure cabled to MSA 2040
+6 Gb 3.5" 12-drive enclosures featuring dual-expansion modules. Controller module 1A is connected to expansion module
+2A, with a chain of connections cascading down (blue). Controller module 1B is connected to the lower expansion module
+(5B), of the last drive enclosure, with connections moving in the opposite direction (green). Fault-tolerant cabling allows
+any drive enclosure to fail—or be removed—while maintaining access to other enclosures.
+
+The diagram at right (above) shows the same storage components connected using straight-through cabling. Using this
+method, if a drive enclosures fails, the enclosures that follow the failed enclosure in the chain are no longer accessible
+until the failed enclosure is repaired or replaced.
+
+
+
+
+
+                                                                         Connecting controller and drive enclosures     21

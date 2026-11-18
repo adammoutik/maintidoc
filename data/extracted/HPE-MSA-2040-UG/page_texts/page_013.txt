@@ -1,0 +1,51 @@
+MSA 2040 SAN controller module—rear panel components
+
+           Figure 4 shows host ports configured with either 8/16 Gb FC or 10GbE iSCSI SFPs. The SFPs look identical. Refer to the
+         LEDs that apply to the specific configuration of your Converged Network Controller ports.
+
+           1      5 6  7
+
+
+
+
+
+              = FC LEDs     2 3 4           8
+              = 10GbE iSCSI LEDs
+
+                1   Host ports: used for host connection or replication          5   Network port
+                 [see “Install an SFP transceiver” (page 84)]               6   Service port 1 (used by service personnel only)
+            2   CLI port (USB - Type B)                                 7   Disabled button (used by engineering only)
+            3   Service port 2 (used by service personnel only)                  (Sticker shown covering the opening)
+          4   Reserved for future use                              8  SAS expansion port
+
+          Figure 4 MSA 2040 SAN controller module face plate (FC or 10GbE iSCSI)
+
+           Figure 5 shows Converged Network Controller ports configured with 1 Gb RJ-45 SFPs.
+
+           1      5 6  7
+
+
+
+
+
+              = FC LEDs            2 3 4           8
+
+              = 1 Gb iSCSI LEDs (all host ports use 1 Gb RJ-45 SFPs in this figure)
+
+                1   Host ports: used for host connection or replication          5   Network port
+                 [see “Install an SFP transceiver” (page 84)]               6   Service port 1 (used by service personnel only)
+            2   CLI port (USB - Type B)                                 7   Disabled button (used by engineering only)
+            3   Service port 2 (used by service personnel only)                  (Sticker shown covering the opening)
+          4   Reserved for future use                              8  SAS expansion port
+
+          Figure 5 MSA 2040 SAN controller module face plate (1 Gb RJ-45)
+
+
+         NOTE:  For more information about host port configuration, see the topic about configuring host ports within the SMU
+           Reference Guide or online help.
+
+
+
+
+
+                                                                                                    Controller enclosure—rear panel layout     13

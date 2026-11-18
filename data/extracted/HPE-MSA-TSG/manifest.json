@@ -1,0 +1,22 @@
+{
+  "document_id": "HPE-MSA-TSG",
+  "title": "HPE MSA Storage Troubleshooting & Event Guide",
+  "version": "v1.0",
+  "sha256": "16f98c82af9627a1b2deefa25b87c1db96491633f8184b0f6b524fa5eb2366f0",
+  "equipment_type": "HPE-MSA",
+  "allowed_groups": [
+    "tech_n1",
+    "tech_n2",
+    "supervisor",
+    "admin"
+  ],
+  "language": "en",
+  "page_count": 5,
+  "num_texts": 27,
+  "num_tables": 1,
+  "num_images": 4,
+  "num_ocr_elements": 4,
+  "source_filename": "HPE_MSA_Troubleshooting_Guide.pdf",
+  "source_url": "https://mecdata.it/wp-content/uploads/2022/03/Download_emr_na-c03793459-5.pdf",
+  "ingested_at": "2026-11-10T04:05:02.746147+00:00"
+}

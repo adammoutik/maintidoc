@@ -1,0 +1,10 @@
+[Tableau Page 81 — Physical requirements]
+| Specifications                                                                                                                                                                                                    | Rackmount                                                                           |
+|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------|
+| 2U Height (y-axis)                                                                                                                                                                                                | 89cm(35inches) . .                                                                  |
+| Width (x-axis): • Chassisonly • Chassiswithbezelearcaps                                                                                                                                                           | 447cm(176inches) . . 479cm(189inches) . .                                           |
+| Depth (z-axis): SFFdriveenclosure(2U24) • Backofchassiseartocontrollerlatch • Frontofchassiseartobackofcablebend LFFdriveenclosure(2U12) • Backofchassiseartocontrollerlatch • Frontofchassiseartobackofcablebend | 505cm(199inches) . . 579cm(228inches) . . 602cm(237inches) . . 671cm(264inches) . . |
+
+- Specifications: 2U Height (y-axis) ; Rackmount: 89cm(35inches) . .
+- Specifications: Width (x-axis): • Chassisonly • Chassiswithbezelearcaps ; Rackmount: 447cm(176inches) . . 479cm(189inches) . .
+- Specifications: Depth (z-axis): SFFdriveenclosure(2U24) • Backofchassiseartocontrollerlatch • Frontofchassiseartobackofcablebend LFFdriveenclosure(2U12) • Backofchassiseartocontrollerlatch • Frontofchassiseartobackofcablebend ; Rackmount: 505cm(199inches) . . 579cm(228inches) . . 602cm(237inches) . . 671cm(264inches) . .

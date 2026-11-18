@@ -1,0 +1,66 @@
+  Flashing at 1/10 second on and 9/10 second off – Cache is being refreshed by the supercapacitor.
+
+             Off – Cache is clean (no unwritten data).
+            4.  Reseat the expansion cable, and inspect it for damage.
+
+                   Is the expansion port status LED on?
+
+             Yes – Monitor the status to ensure there is no intermittent error present. If the fault occurs again, clean the
+                  connections to ensure that a dirty connector is not interfering with the data path.
+
+             No – Proceed to the next step.
+              5.  Move the expansion cable to a port on the controller enclosure with a known good link status.
+
+              This step isolates the problem to the expansion cable or to the controller module expansion port.
+
+                   Is the expansion port status LED on?
+
+             Yes – You now know that the expansion cable is good. Return the cable to the original port. If the expansion port
+                   status LED remains off, you have isolated the fault to the controller module expansion port. Replace the
+                    controller module.
+
+             No – Proceed to the next step.
+             6.  Move the expansion cable back to the original port on the controller enclosure.
+                7.  Move the expansion cable on the drive enclosure to a known good expansion port on the drive enclosure.
+
+                   Is the expansion port status LED on?
+
+             Yes – You have isolated the problem to the drive enclosure port. Replace the expansion module.
+
+             No – Proceed to the next step.
+             8.  Replace the cable with a known good cable, ensuring the cable is attached to the original ports used by the previous
+                cable.
+                   Is the host link status LED on?
+             Yes – Replace the original cable. The fault has been isolated.
+             No – It is likely that the controller module must be replaced.
+Isolating Remote Snap replication faults
+Cabling for replication
+         Remote Snap replication is a licensed disaster-recovery feature that performs asynchronous replication of block-level
+           data from a volume in a primary storage system to a volume in a secondary system by creating an internal snapshot of
+           the primary volume, and copying the snapshot data to the secondary system via FC (linear storage only) or iSCSI links.
+         The primary volume exists in a primary disk group (linear storage) or pool (virtual storage) in the primary storage
+           system. Replication can be completed using either the SMU v3 for virtual storage or the SMU v2 for linear storage. See
+           “Connecting two storage systems to replicate volumes” (page 36) for host connection information concerning Remote Snap.
+Replication setup and verification
+            After storage systems and hosts are cabled for replication, you can use the SMU (v3 for virtual replications or v2 for linear
+            replications) to prepare to use the Remote Snap feature. Optionally, you can use SSH to access the IP address of the
+            controller module and access the Remote Snap feature using the CLI.
+
+
+         NOTE:  You can use the CLI to perform replication in linear or virtual storage environments.
+            •   Set Management mode to v2 to replicate in linear storage environments (use Manage role).
+            •   Set Management mode to v3 to replicate in virtual storage environments (use Manage role).
+
+
+
+         NOTE:  Refer to the following manuals for more information on replication setup:
+            •  See HPE Remote Snap technical white paper for replication best practices
+            •  See HPE MSA 1040/2040 SMU Reference Guide for procedures to setup and manage replications
+            •  See HPE MSA 1040/2040 CLI Reference Guide for replication commands and syntax
+            •  See HPE MSA 1040/2040 Event Descriptions Reference Guide for replication event reporting
+
+
+
+
+
+58    Troubleshooting

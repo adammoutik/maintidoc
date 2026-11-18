@@ -1,0 +1,69 @@
+To access a technical white paper about Remote Snap replication software, navigate to the link shown:
+
+             http://h20195.www2.hp.com/V2/GetDocument.aspx?docname=4AA1-0977ENW&cc=us&lc=en.
+
+Cabling for replication
+
+           This section shows example replication configurations for MSA 2040 SAN controller enclosures. The following
+             illustrations provide conceptual examples of cabling to support Remote Snap replication. Blue cables show I/O traffic and
+          green cables show replication traffic.
+
+
+         NOTE:  A simplified version of the MSA 2040 SAN controller enclosure rear panel is used in cabling illustrations to
+           portray either the FC (linear storage only) or iSCSI host interface protocol. The rear panel layouts for the three
+           configurations are identical, only the external connectors used in the host interface ports differ.
+
+
+         Once the MSA 2040 systems are physically cabled, see the SMU Reference Guide or online help for information about
+            configuring, provisioning, and using the optional Remote Snap feature.
+
+Host ports and replication
+
+        MSA 2040 SAN controller modules can use qualified SFP options of the same type, or they can use a combination of
+            qualified SFP options supporting different interface protocols. If you use a combination of different protocols, then host
+           ports 1 and 2 are set to FC (either both 16 Gbit/s or both 8 Gbit/s), and host ports 3 and 4 must be set to iSCSI (either both
+         10GbE or both 1 Gb).
+
+             In linear storage environments (the SMU v2), FC and iSCSI ports can perform I/O or replication. In combination
+           environments, one interface—for example FC—might be used for I/O, and the other interface type—10GbE or 1 Gb
+          iSCSI—might be used for replication. In virtual storage environments (the SMU v3), FC and iSCSI ports can perform I/O,
+          but replication traffic is supported by iSCSI host interface ports (either both 10GbE or both 1Gb).
+
+Single-controller configuration
+
+        One server/single network/two switches
+
+         The diagram below shows the rear panel of two MSA 2040 SAN controller enclosures with both I/O and replication
+           occurring on the same network. Each enclosure is equipped with a single controller module. The controller modules can
+          use qualified SFP options of the same type, or they can use a combination of qualified SFP options supporting different
+            interface protocols.
+
+                  MSA 2040 SAN Storage system                      MSA 2040 SAN Storage system
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                        6Gb/s   SAS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 6Gb/s   SAS
+
+                              IOM blank                                         IOM blank
+
+
+
+
+                                                       I/O switch                                                   Switch
+                                                                                                                                 (replication)
+                                   To host server
+
+          Figure 25 Connecting two storage systems for Remote Snap: one server/two switches/one location
+
+          Host ports used for replication must be connected to at least one switch. For optimal protection, use two switches, with
+          one replication port from each controller connected to the first switch, and the other replication port from each controller
+          connected to the second switch. Using two switches in tandem avoids the potential single point of failure inherent to
+           using a single switch.
+
+
+
+
+
+                                                                           Connecting two storage systems to replicate volumes    37

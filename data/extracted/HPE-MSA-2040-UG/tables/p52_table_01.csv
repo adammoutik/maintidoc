@@ -1,0 +1,4 @@
+0,1,2
+Answer,Possiblereasons,Actions
+No (blinking),Systemfunctioningproperly . Systemisbooting .,Noactionrequired . Waitforsystemtoboot .
+Yes,Thecontrollermoduleisnotpoweredon . Thecontrollermodulehasfailed .,"• Checkthatthecontrollermoduleisfullyinsertedandlatchedin place andthattheenclosureispoweredon , . • Check the event log for specific information regarding the failure ."

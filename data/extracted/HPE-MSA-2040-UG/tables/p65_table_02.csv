@@ -1,0 +1,5 @@
+0,1,2
+Answer,Possiblereasons,Actions
+Yes,Systemfunctioningproperly .,Noactionrequired .
+No,Nonexistentreplicationimage .,"• In the Configuration View panel , expand disk groups and subordinate volumestorevealtheexistenceofareplicationimageorimages . • If a replication image has not been successfully created , use the SMU to createoneasdescribedinthe“UsingRemoteSnaptoreplicatevolumes” topicwithintheSMUReferenceGuide ."
+No,Communicationlinkisdown .,Seeactionsdescribedin“Canyouviewinformationaboutremotelinks?” (page60) .

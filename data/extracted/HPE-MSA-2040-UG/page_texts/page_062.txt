@@ -1,0 +1,69 @@
+Has a replication run successfully?
+
+         Table 19  Diagnostics for replication setup: Checking for a successful replication (v3)
+
+          Answer   Possible reasons                  Actions
+
+            Yes       System functioning properly.         No action required.
+
+          No        Last Successful Run shows N/A.           •    In the Volumes topic, click on the volume that is a member of the
+                                                                           replication set.
+                                                Select the Replication Sets table.
+
+                                                Check the Last Successful Run information.
+
+                                                                       •     If a replication has not run successfully, use the SMU v3 to replicate as
+                                                                  described in the section about working in the Replications topic within the
+                                              SMU Reference Guide.
+
+          No       Communication link is down.           See actions described in “Can you view information about remote links?”
+                                                          (page 60).
+
+The SMU v2
+
+        Can you successfully use the Remote Snap feature?
+
+         Table 20  Diagnostics for replication setup: Using Remote Snap feature (v2)
+
+          Answer   Possible reasons                  Actions
+
+            Yes       System functioning properly.         No action required.
+
+          No       Remote Snap is not licensed on each      Verify licensing of the optional feature per system:
+                           controller enclosure used for replication.
+                                                                       •    In the Configuration View panel in the SMU, right-click the system, and
+                                                                          select View > Overview. Within the System Overview table, select the
+                                                               Licensed Features component to display the status of licensed features.
+                                                                       •     If the Replication feature is not enabled, obtain and install a valid license
+                                                                            for Remote Snap.
+
+
+                                                         NOTE:  Remote Snap is not supported by MSA 2040 SAS controller
+                                                                            enclosures.
+
+
+          No        Compatible firmware revision           Perform the following actions on each system used for replication:
+                        supporting Remote Snap is not running
+                                                                       •    In the Configuration View panel in the SMU, right-click the system, and
+                    on each system used for replication.
+                                                                          select Tools > Update Firmware.
+                                                                       •   The Update Firmware panel displays currently installed firmware
+                                                                          versions.
+                                                                       •     If necessary, update the controller module firmware to ensure
+                                                                        compatibility with other systems.
+
+          No          Invalid cabling connection.                Verify controller enclosure cabling.
+                                    (If multiple controller enclosures are
+                                                                       •   Verify use of proper cables.
+                         used, check cabling for each system.)
+                                                                       •   Verify proper cabling paths for host connections.
+                                                                       •   Verify cabling paths between replication ports and switches on the same
+                                                                            fabric or network.
+                                                                       •   Verify that cable connections are securely fastened.
+                                                                       •   Inspect cables for damage and replace if necessary.
+
+
+
+
+
+62    Troubleshooting

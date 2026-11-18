@@ -1,0 +1,66 @@
+3     Installing the enclosures
+
+Installation checklist
+
+         The following table outlines the steps required to install the enclosures and initially configure the system. To ensure a
+            successful installation, perform the tasks in the order they are presented.
+
+         Table 1   Installation checklist
+
+           Step   Task                                 Where to find procedure
+
+                 1.        Install the controller enclosure and optional    See the racking instructions poster.
+                    drive enclosures in the rack, and attach ear
+                     caps.
+
+              2.     Connect the controller enclosure and LFF/SFF  See “Connecting controller and drive enclosures” (page 18).
+                    drive enclosures.
+
+               3.     Connect power cords.                      See the quick start instructions.
+
+             4.      Test enclosure connections.                 See “Testing enclosure connections” (page 26).
+
+               5.       Install required host software.                See “Host system requirements” (page 30).
+
+              6.     Connect data hosts.                        See “Connecting the enclosure to data hosts” (page 30).
+                                                                                                       If using the optional Remote Snap feature, also see
+                                                              “Connecting two storage systems to replicate volumes”
+                                                            (page 36).
+
+                 7.      Connect remote management hosts.          See “Connecting remote management hosts” (page 35).
+
+              8.     Obtain IP values and set management port IP   See “Obtaining IP values” (page 42).
+                    properties on the controller enclosure.         See “Connecting to the controller CLI port” (page 42); with
+                                                              Linux and Windows topics.
+
+               9.      Perform initial configuration tasks1:             Topics below correspond to bullets at left:
+
+                      •   Sign in to the web-based Storage          See “Getting Started” in the HPE MSA 1040/2040 SMU
+                   Management Utility (SMU).                Reference Guide.
+                      •    Initially configure and provision the storage  See “Configuring the System” and “Provisioning the System”
+                     system using the SMU.                      topics (SMU Reference Guide or online help).
+
+                         1 The SMU is introduced in “Accessing the SMU” (page 47). See the SMU Reference Guide or online help for additional information.
+
+FDE considerations
+
+         The Full Disk Encryption feature available via the management interfaces requires use of self-encrypting drives (SED)
+          which are also referred to as FDE-capable disk drive modules. When installing FDE-capable disk drive modules, follow the
+         same procedures for installing disks that do not support FDE. The exception occurs when you move FDE-capable disk
+            drive modules for one or more disk groups to a different system, which requires additional steps.
+
+         The procedures for using the FDE feature, such as securing the system, viewing disk FDE status, and clearing and
+           importing keys are performed using the SMU or CLI commands (see the SMU Reference Guide or CLI Reference Guide for
+         more information).
+
+
+         NOTE:  When moving FDE-capable disk drive modules for a disk group, stop I/O to any volumes in the disk group
+           before removing the disk drive modules. Follow the “Removing the failed drive” and “Installing the replacement drive”
+          procedures within the HPE MSA Drive Module Replacement Instructions. Import the keys for the disks so that the disk
+           content becomes available.
+
+
+
+
+
+                                                                                                                                 Installation checklist     17

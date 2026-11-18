@@ -1,0 +1,52 @@
+Virtual Local Area Network (VLAN) and zoning can be employed to provide separate networks for iSCSI and FC,
+respectively. Whether using a single switch or multiple switches for a particular interface, you can create a VLAN or zone
+for I/O and a VLAN or zone for replication to isolate I/O traffic from replication traffic. Since each switch would include
+both VLANs or zones, the configuration would function as multiple networks.
+
+With the replication configuration shown in the previous four figures, Virtual Local Area Network (VLAN) and zoning
+could be employed to provide separate networks for iSCSI and FC, respectively. Whether using a single switch or multiple
+switches for a particular interface, you can create a VLAN or zone for I/O and a VLAN or zone for replication to isolate I/O
+traffic from replication traffic. Since each switch would employ both VLANs or zones, the configuration would appear
+physically as a single network, while logically, it would function as multiple networks.
+
+Multiple servers/different networks/multiple switches
+
+The diagram below shows the rear panel of two MSA 2040 SAN controller enclosures with both I/O and replication
+occurring on different networks.
+
+                                        Peer sites with failover
+         MSA 2040 SAN Storage system                     MSA 2040 SAN Storage system
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                     6Gb/s   SAS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 6Gb/s   SAS
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                     6Gb/s   SAS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 6Gb/s   SAS
+
+
+                                                                                                I/O switch
+
+
+                                                    Ethernet
+                                   WAN
+                      To host servers                                        To host servers
+      I/O switch                      Remote site "A"                                        Remote site "B"
+
+
+
+Figure 28 Connecting two storage systems for Remote Snap: multiple servers/switches/two locations
+
+The diagram below also shows the rear-panel of two MSA 2040 SAN controller enclosures with both I/O and replication
+occurring on different networks. This diagram represents two branch offices cabled to enable disaster recovery and
+backup. In case of failure at either the local site or the remote site, you can fail over the application to the available site.
+
+
+
+
+
+                                                                Connecting two storage systems to replicate volumes    39

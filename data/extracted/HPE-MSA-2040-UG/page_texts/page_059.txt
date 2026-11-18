@@ -1,0 +1,53 @@
+Basic information for enabling the MSA 2040 SAN controller enclosures for replication supplements the troubleshooting
+           procedures that follow.
+
+            •   Familiarize yourself with Remote Snap by reviewing the “Getting started” , “Using Remote Snap to replicate volumes”
+                  (v2), and “Working in the Replications topic” (v3) chapters in the SMU Reference Guide.
+            •   For best practices concerning replication-related tasks, see the technical white paper.
+            •   In order to replicate an existing volume to a pool on the peer (v3) in the primary system or secondary system, follow
+              these steps:
+
+             Find the port address.
+                 Using the CLI, run the query peer-connection command.
+
+             Create a peer connection.
+               To create a peer connection, use the CLI command create peer-connection or in the SMU v3
+                   Replications topic, select Action > Create Peer Connection.
+
+             Create a replication set.
+               To create a replication set, use the CLI command create replication-set or in the SMU v3
+                   Replications topic, select Action > Create Replication Set.
+
+              Replicate.
+               To initiate replication, use the CLI command replicate or in the SMU v3 Replications topic, select Action >
+                     Initiate Replication.
+            •   In order to replicate an existing volume to another disk group (v2) in the primary or secondary system, follow these
+                steps:
+             Use Wizards > Replication Setup Wizard to prepare to replicate an existing volume to another disk group in the
+                  primary or secondary system.
+
+               Follow the wizard to select the primary volume, replication mode, and secondary volume, and to confirm your
+                replication settings. The wizard verifies the communication links between the primary and secondary systems. Once
+              setup is successfully completed, you can initiate replication from the SMU or the CLI.
+            •   For descriptions of replication-related events, see the Event Descriptions Reference Guide.
+
+Diagnostic steps for replication setup
+
+           Tables in the following subsections show menu navigation using the SMU v3 (virtual storage) and the SMU v2 (linear
+            storage). Shorthand v3 and v2 terms distinguish between supported web browser GUIs.
+
+
+         IMPORTANT:  Remote Snap must be licensed on all systems configured for replication, and the controller module
+           firmware must be compatible on all systems licensed for replication.
+
+
+
+
+         IMPORTANT:  Linear replication sets—and virtual peer connections and replication—cannot exist concurrently on a
+           system.
+
+
+
+
+
+                                                                                                         Isolating Remote Snap replication faults    59

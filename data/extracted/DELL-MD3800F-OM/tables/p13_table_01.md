@@ -1,0 +1,6 @@
+[Tableau Page 13 — Figure 2. Three SAN-Attached Host Servers Connected to a Storage Array Using Multiple Paths]
+| SwitchFabricA                                                                                                                                                                                                                                   | SwitchFabricB   |
+|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:----------------|
+| Zone1 Server1 HBA 0 Zone4 Server1 HBA 1 _ _ _ _ _ _ Server1 HBA 0 Server1 HBA 1 _ _ _ _ Array1 _Ctrl -0 -0 Array1 _Ctrl -0 -1 Array1 _Ctrl -0 -3 Array1 _Ctrl -0 -2 Array1 _Ctrl -1 -0 Array1 _Ctrl -1 -1 Array1 _Ctrl -1 -2 Array1 _Ctrl -1 -3 |                 |
+
+- SwitchFabricA: Zone1 Server1 HBA 0 Zone4 Server1 HBA 1 _ _ _ _ _ _ Server1 HBA 0 Server1 HBA 1 _ _ _ _ Array1 _Ctrl -0 -0 Array1 _Ctrl -0 -1 Array1 _Ctrl -0 -3 Array1 _Ctrl -0 -2 Array1 _Ctrl -1 -0 Array1 _Ctrl -1 -1 Array1 _Ctrl -1 -2 Array1 _Ctrl -1 -3

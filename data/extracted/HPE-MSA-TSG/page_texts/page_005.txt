@@ -1,0 +1,60 @@
+MSA 1040 product page:
+Updating firmware
+                                                         http://www.hpe.com/support/msa1040
+After installing a new controller, verify that the latest                                                  P2000 G3 MSA manuals page
+firmware is installed on all controllers in the enclosure.
+Go to the Hewlett Packard Enterprise Support Center            http://www.hpe.com/support/p2000G3msa
+website and navigate to the page for your enclosure. If                                                  P2000 G3 MSA product page
+newer firmware is available, download the firmware to
+your local system and install that latest version on the            http://www.hpe.com/support/p2000G3msa
+controllers. For more information on firmware updates,                                          HPE Passport for MSA arrays
+see the HPE MSA SMU Reference Guide.
+                                                           http://h20564.www2.hpe.com/hpsc/doc/public/
+                                                      display?docLocale=en_US&docId=emr_na-
+                                                      c05349541
+Returning failed items
+
+In materials shipped with the replacement, Hewlett
+Packard Enterprise specifies whether the failed            Documentation feedback
+component must be returned. Follow the provided
+instructions.                                                 Hewlett Packard Enterprise is committed to providing
+                                                         documentation that meets your needs. To help us
+                                                         improve the documentation, send any errors,
+                                                              suggestions, or comments to Documentation Feedback
+Websites                                           (docsfeedback@hpe.com). When submitting your
+                                                            feedback, include the document title, part number,
+General websites                                                   edition, and publication date located on the front cover of
+Hewlett Packard Enterprise Information Library              the document. For online help content, include the
+                                                            product name, product version, help edition, and
+   www.hpe.com/info/EIL
+                                                                  publication date located on the legal notices page.
+Single Point of Connectivity Knowledge (SPOCK)
+Storage compatibility matrix
+   www.hpe.com/storage/spock
+                                             Warranty informationStorage white papers and analyst reports
+   www.hpe.com/storage/whitepapers                    To view the warranty for your product or to view the
+                                                             Safety and Compliance Information for Server, Storage,
+MSA websites                                           Power, Networking, and Rack Products reference
+                                                        document, go to the Enterprise Safety and ComplianceMSA 2050 manuals page:
+                                                               website:
+   http://www.hpe.com/support/msa2050
+                                                      www.hpe.com/support/Safety-Compliance-MSA 2050 product page:
+                                                        EnterpriseProducts
+   http://www.hpe.com/support/msa2050
+MSA 2040 manuals page:                                  Additional warranty information
+   http://www.hpe.com/support/msa2040              HPE ProLiant and x86 Servers and Options
+MSA 2040 product page:                                   www.hpe.com/support/ProLiantServers-
+   http://www.hpe.com/support/msa2040                     Warranties
+MSA 1050 manuals page                         HPE Enterprise Servers
+                                                          www.hpe.com/support/EnterpriseServers-   http://www.hpe.com/support/msa1050
+                                                           Warranties
+MSA 1050 product page                                          HPE Storage Products
+   http://www.hpe.com/support/msa1050                    www.hpe.com/support/Storage-Warranties
+MSA 1040 manuals page:                         HPE Networking Products
+   http://www.hpe.com/support/msa1040                    www.hpe.com/support/Networking-Warranties
+
+
+
+
+
+                                            Page 5

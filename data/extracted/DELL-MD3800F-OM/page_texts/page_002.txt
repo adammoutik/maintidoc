@@ -1,0 +1,22 @@
+Notes, cautions, and warnings
+
+    NOTE: A NOTE indicates important information that helps you make better use of your computer.
+
+    CAUTION: A CAUTION indicates either potential damage to hardware or loss of data and tells you
+    how to avoid the problem.
+
+    WARNING: A WARNING indicates a potential for property damage, personal injury, or death.
+
+
+
+
+
+Copyright © 2015 Dell Inc. All rights reserved. This product is protected by U.S. and international copyright and
+intellectual property laws. Dell™ and the Dell logo are trademarks of Dell Inc. in the United States and/or other
+jurisdictions. All other marks and names mentioned herein may be trademarks of their respective companies.
+
+
+2015 - 10
+
+
+Rev. A01

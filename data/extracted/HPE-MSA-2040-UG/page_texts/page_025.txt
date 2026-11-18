@@ -1,0 +1,61 @@
+The figure above provides sample diagrams reflecting fault-tolerant cabling of a maximum number of supported MSA
+2040 enclosures. The diagram at left shows fault-tolerant cabling of an MSA 2040 controller enclosure and seven LFF
+drive enclosures; whereas the diagram at right shows fault-tolerant cabling of an MSA 2040 controller enclosure and
+seven D2700 drive enclosures.
+
+
+
+                                                                      Continued from below left
+                                                                             (see enclosure 4)
+
+
+                                                                                 P1  P2              1A         Controller A         1                       5A
+
+                                                                                 P1  P2
+                                                                                       5B
+               1B         Controller B
+
+
+                                                                                                  In  Out                  2                         6A                                     P2              2A 1     P1
+                                     P1  P2                                             In  Out            6B               2B
+
+
+
+                                                                                                   In Out               3A 1          P1  P2      2                                                                                     7A
+
+                                     P1  P2
+                3B                                                                          In  Out                                                                                          7B
+
+
+                                     P1  P2              4A 1
+                                                                                                 In  Out                  2                         8A
+                                     P1  P2
+              4B
+
+                                                                                                   In  Out                                                                                      8B
+
+
+                              Continued above right
+                                 (see enclosure 5)
+
+                                           Drive enclosure IOM face plate key:
+           1 = SFF 25-drive enclosure
+           2 = LFF 12-drive enclosure
+
+Figure 15 Cabling connections showing maximum enclosures of mixed model type
+
+The illustration above shows a sample maximum enclosures configuration. The diagram shows mixed model drive
+enclosures within the dual-controller array using fault-tolerant cabling. In this example, the LFF drive enclosures follow
+the SFF drive enclosures. Given that both drive enclosure models use 6 Gb SAS link-rate and SAS2.0 expanders, they can
+be ordered in desired sequence within the array, following the controller enclosure. MSA 2040 controller enclosures
+support up to eight enclosures (including the controller enclosure) for adding storage.
+
+
+IMPORTANT:  For comprehensive configuration options and associated illustrations, refer to the HPE MSA 2040 Cable
+Configuration Guide.
+
+
+
+
+
+                                                                         Connecting controller and drive enclosures    25

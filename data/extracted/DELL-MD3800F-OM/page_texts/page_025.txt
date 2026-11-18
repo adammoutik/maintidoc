@@ -1,0 +1,11 @@
+Upgrading MD Storage Software
+
+To upgrade from a previous version of the MDSM application, uninstall the previous version (see
+Uninstalling MD Storage Software), and then follow the instructions in this chapter to install the new
+version.
+
+
+
+
+
+                                                                                    25

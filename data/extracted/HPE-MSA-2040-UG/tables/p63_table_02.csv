@@ -1,0 +1,5 @@
+0,1,2
+Answer,Possiblereasons,Actions
+Yes,Systemfunctioningproperly .,Noactionrequired .
+No,Selected link type or port-to-link connectionsareincorrect .,"• Remote Replication mode: In the Configuration View panel , right-click the remote system and select Tools > Check Remote System Link Click , . Check Links to verify correct link type and remote host port-to-link connections . • Local Replication mode: In the Configuration View panel , right-click the local system and select Tools > Check Local System Link Click Check , . Links to verify correct link type and local host port-to-link connections ."
+No,"OncontrollerenclosureswithiSCSIhost interfaceports replicationsetcreation , failsduetouseofCHAP .","If using CHAP (Challenge-Handshake Authentication Protocol) configure it as , describedintheSMUtopics“UsingtheReplicationSetupWizard”or “Replicatingavolume” ."

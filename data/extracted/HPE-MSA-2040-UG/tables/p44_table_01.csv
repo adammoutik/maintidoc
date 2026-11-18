@@ -1,0 +1,6 @@
+0,1
+Parameter,Value
+Terminalemulationmode,VT -100 or ANSI (for color support)
+Font,Terminal
+Translations,None
+Columns,80

@@ -1,0 +1,4 @@
+0,1,2
+Answer,Possiblereasons,Actions
+No,Systemfunctioningproperly .,Noactionrequired .
+Yes,Thepowersupplyisnotreceiving adequatepower .,"• Verifythatthepowercordisproperlyconnectedandcheckthe powersourcetowhichitconnects . • Check that the power supply FRU is firmly locked into position . • In the SMU , check the event log for specific information regarding the fault FollowanyRecommendedActions . . • If the above action does not resolve the fault , isolate the fault , and contactanauthorizedserviceproviderforassistance ."

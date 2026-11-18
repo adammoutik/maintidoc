@@ -1,0 +1,58 @@
+Firmware panel opens, select (enable) the PFU                          •   In a single-controller configuration, if
+   check box and confirm the action.                                     transporting the CompactFlash to a new
+•   In the P2000 SMU and MSA 1040/2040 SMU v2:                        controller, remove the controller only after the
+   Configuration > Advanced Settings > Firmware. If               cache is copied to CompactFlash. When the
+   needed, check the box and click Apply.                          copy is complete, the Cache Status LED is off,
+•   In CLI: # set advanced-settings partner-firmware-                      or it is flashing one-tenth of a second ON and
+   upgrade enabled.                                                    nine-tenths of a second OFF.
+                                                                                         •   In a single-controller environment, I/O must be
+                                                                stopped and the enclosure must be powered off
+                                                                                  prior to the replacement.
+Transporting CompactFlash (single-                               •   In a dual-controller environment, if the failed
+controller configurations only)                                     controller is first shut down, the controller may
+                                                           be hot-replaced in an operational enclosure.
+    CAUTION:
+      In single-controller configurations, to prevent data        Procedure
+      loss, the CompactFlash must be moved from the                                                                     1.  If you are replacing a controller in a single-controller
+      failed controller to the new controller. In dual-                                                               environment, stop all I/O and remove power from the
+      controller configurations, do not transport the                                                                 enclosure. Go to step 3.
+     CompactFlash, as data corruption might occur.
+                                                                     2. In a dual-controller configuration:
+                                                                        a. To shut down the failed controller:
+Procedure
+                                                                                          •  For the P2000 SMU and the MSA 1040/2040
+1. Make sure that transporting the cache is the                                             SMU v2 — Select the system in the
+   appropriate action to take as specified in the user                                                                        Configuration View panel and then Tools >
+   guide for your MSA model.                                                           Shut Down or Restart Controller.
+2. Carefully remove the CompactFlash from the                                                                                          •  For the MSA 1050/2050 SMU and the MSA
+    controller, label it Data, and set it aside.                                                               1040/2040 SMU v3 — Select Restart System
+                                                                  from the System topic.
+                                                                    b. Set the following options and then click OK:
+
+                                                                                          •  Operation—Shut down
+                                                                                          •  Controller Type—Storage
+                                                                                          •  Controller—A or B
+
+                                                       The blue OK to Remove LED on the controller
+                                                                            illuminates, indicating that the controller can be
+                                                                         safely removed.
+                                                                        c. Locate the enclosure in which the controller
+                                                          module OK to Remove LED is blue.
+                                                                     3. Disconnect cables connected to the module. Label
+                                                        each cable to facilitate reconnection.
+3. Carefully remove the CompactFlash from the new             4. Turn the thumbscrews until the screws disengage
+   controller and set it aside.                                   from the module (1) and rotate both latches
+4. Insert into the new controller the CompactFlash that          downward to disengage the module from the internal
+   you removed from the failed controller and labeled             connector (2).
+   Data.                                                            5. Pull the module straight out of the enclosure (3).
+
+
+Removing the failed controller module
+
+    IMPORTANT:
+
+
+
+
+
+                                            Page 3

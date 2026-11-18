@@ -1,0 +1,9 @@
+0,1,2
+ModuleLED,Description,
+FRUOK,•,SolidGreen=Moduleisoperating normally
+,•,Blink=Systemisstartingup
+,•,Off=Moduleisnotoperating normally
+Fault/Service,•,SolidAmber=Faultcondition
+Required,•,BlinkingAmber=Hardware- controlledpower-uporcacheflush/
+,,restoreerror
+,•,Off=Nofaultconditions

@@ -1,0 +1,23 @@
+The actuator on your SFP option may look slightly different than the one shown, and it may not open to a sweep
+               greater than 90 (as shown in the figure).
+            4.  Slide the SFP into the target host port until it locks into place.
+              5.  Flip the actuator down, as indicated by the down-arrow next to the open actuator in the figure.
+
+            The installed SFP should look similar to the position shown in the right detail view.
+             6. When ready to attach to the host, obtain and connect a qualified cable option to the duplex jack at the end of the SFP
+               connector.
+
+
+         NOTE:  To remove an SFP module, perform the above steps in reverse order.
+
+
+Verify component operation
+
+          View the host port Link Status/Link Activity LED on the controller module face plate. A green LED indicates that the port
+               is connected and the link is up (see LED descriptions for information about controller module LEDs).
+
+
+
+
+
+                                                                                                              Verify component operation    85

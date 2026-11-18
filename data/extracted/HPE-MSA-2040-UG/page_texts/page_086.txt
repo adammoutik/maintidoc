@@ -1,0 +1,66 @@
+E    Warranty and regulatory information
+
+
+           For important safety, environmental, and regulatory information, see Safety and Compliance Information for Server,
+           Storage, Power, Networking, and Rack Products, available at
+           www.hpe.com/support/Safety-Compliance-EnterpriseProducts.
+
+Warranty information
+
+       HPE ProLiant and x86 Servers and Options
+
+           www.hpe.com/support/ProLiantServers-Warranties
+
+       HPE Enterprise Servers
+
+           www.hpe.com/support/EnterpriseServers-Warranties
+
+       HPE Storage Products
+
+           www.hpe.com/support/Storage-Warranties
+
+       HPE Networking Products
+
+          www.hpe.com/support/Networking-Warranties
+
+Regulatory information
+
+Belarus Kazakhstan Russia marking
+
+
+
+
+         Manufacturer and Local Representative Information
+
+          Manufacturer information:
+
+            •   Hewlett Packard Enterprise, 3000 Hanover Street, Palo Alto, CA 94304, U.S.
+
+           Local representative information Russian:
+
+            •   Russia:
+
+
+
+
+            •   Belarus:
+
+
+
+
+
+            •   Kazakhstan:
+
+
+
+
+
+           Local representative information Kazakh:
+
+            •   Kazakhstan:
+
+
+
+
+
+86    Warranty and regulatory information

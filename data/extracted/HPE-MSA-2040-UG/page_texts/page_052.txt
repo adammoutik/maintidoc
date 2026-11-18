@@ -1,0 +1,65 @@
+Is the enclosure rear panel FRU OK LED off?
+
+         Table 5  Diagnostics LED status: Rear panel “FRU OK”
+
+          Answer    Possible reasons                       Actions
+
+          No         System functioning properly.             No action required.
+              (blinking)    System is booting.                          Wait for system to boot.
+
+            Yes        The controller module is not powered on.       •   Check that the controller module is fully inserted and latched in
+                     The controller module has failed.                    place, and that the enclosure is powered on.
+                                                                               •   Check the event log for specific information regarding the failure.
+
+Is the enclosure rear panel Fault/Service Required LED amber?
+
+         Table 6  Diagnostics LED status: Rear panel “Fault/Service Required”
+
+          Answer    Possible reasons                       Actions
+
+          No         System functioning properly.             No action required.
+
+            Yes        One of the following errors occurred:            •   Restart this controller from the other controller using the SMU or
+              (blinking)                                                    the CLI.
+                             •   Hardware-controlled power-up error
+                                                                               •     If the above action does not resolve the fault, remove the
+                             •   Cache flush error
+                                                                                    controller and reinsert it.
+                             •   Cache self-refresh error
+                                                                               •     If the above action does not resolve the fault, contact an
+                                                                          authorized service provider for assistance. It may be necessary to
+                                                                             replace the controller.
+
+Are both disk drive module LEDs off (Online/Activity and Fault/UID)?
+
+         Table 7  Diagnostics LED status: Front panel disks “Online/Activity” and “Fault/UID”
+
+          Answer     Possible reasons                       Actions
+
+            Yes           •   There is no power.                          •   Check that the disk drive is fully inserted and latched in place, and
+                              •   The disk is offline.                            that the enclosure is powered on.
+                              •   The disk is not configured.
+
+
+
+         NOTE:  See “Disk drives used in MSA 2040 enclosures” (page 12).
+
+
+Is the disk drive module Fault/UID LED blinking amber?
+
+         Table 8  Diagnostics LED status: Front panel disks “Fault/UID”
+
+          Answer          Possible reasons                  Actions
+
+             No, but the       The disk drive is rebuilding.          No action required.
+             Online/Activity
+          LED is blinking.
+                                                                CAUTION:  Do not remove a disk drive that is
+                                                                                    reconstructing. Removing a reconstructing disk drive might
+                                                                              terminate the current operation and cause data loss.
+
+
+
+
+
+52     Troubleshooting

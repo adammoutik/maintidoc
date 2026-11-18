@@ -1,0 +1,47 @@
+Although not shown in the preceding cabling examples, you can cable replication-enabled MSA 2040 SAN systems and
+           compatible P2000 G3 systems—via switch attach—for performing replication tasks (linear storage only).
+
+Updating firmware
+
+            After installing the hardware and powering on the storage system components for the first time, verify that the controller
+           modules, expansion modules, and disk drives are using the current firmware release.
+
+
+         NOTE:  Update firmware by installing a firmware file obtained from the HPE web download site at www.hpe.com/support.
+         To install an HPE ROM Flash Component or firmware Smart Component, follow the instructions on the HPE website.
+
+
+           Otherwise, to install a firmware binary file, follow the steps below.
+
+            •    If using the SMU v3, in the System topic, select Action > Update Firmware.
+
+            The Update Firmware panel opens. The Update Controller Modules tab shows versions of firmware components
+                currently installed in each controller.
+
+
+               NOTE:  The SMU v3 does not provide a check-box for enabling or disabling Partner Firmware Update for the
+                  partner controller. To enable or disable the setting, use the set advanced-settings command, and set the
+              partner-firmware-upgrade parameter. See the CLI Reference Guide for more information about
+              command parameter syntax.
+
+
+            •    If using the SMU v2, right-click the system in the Configuration View panel, and select Tools Update > Firmware.
+
+            The Update Firmware panel displays the currently installed firmware versions, and enables you to update them.
+
+            Optionally, you can update firmware using FTP as described in the SMU Reference Guide.
+
+
+         IMPORTANT:  See the topics about updating firmware within the SMU Reference Guide before performing a firmware
+           update.
+
+
+
+
+         NOTE:  To locate and download the latest software and firmware updates for your product, go to www.hpe.com/support.
+
+
+
+
+
+                                                                                                       Updating firmware     41
