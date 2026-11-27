@@ -1,0 +1,8 @@
+version: "1.0"
+name: "maintidoc_evidence_check_v1"
+description: "Spécification des règles de contrôle des preuves et de validation des citations"
+rules:
+  require_citations_when_answered: true
+  enforce_allowed_evidence_set: true
+  enforce_rbac_group_match: true
+  min_lexical_grounding_overlap: 0.15
