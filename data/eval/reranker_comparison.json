@@ -1,0 +1,31 @@
+{
+  "device": "cpu",
+  "base_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "finetuned_model_dir": "models\\reranker_maintidoc_ft",
+  "train_examples_count": 180,
+  "test_groups_count": 46,
+  "epochs": 1,
+  "elapsed_seconds": 406.57,
+  "results": {
+    "1_without_reranker": {
+      "recall_at_5": 0.4565,
+      "ndcg_at_5": 0.2117,
+      "mrr_at_10": 0.2063
+    },
+    "2_base_reranker": {
+      "recall_at_5": 0.8478,
+      "ndcg_at_5": 0.6842,
+      "mrr_at_10": 0.6495
+    },
+    "3_finetuned_reranker": {
+      "recall_at_5": 1.0,
+      "ndcg_at_5": 0.8366,
+      "mrr_at_10": 0.7822
+    }
+  },
+  "delta_ft_vs_base": {
+    "ndcg_at_5": 0.1524,
+    "mrr_at_10": 0.1327,
+    "recall_at_5": 0.1522
+  }
+}
