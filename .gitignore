@@ -7,6 +7,7 @@ __pycache__/
 .DS_Store
 checkpoints/
 data/logs/
+data/maintenance_cmms.sqlite3
 data/qdrant_docker_storage/
 data/vector_store/qdrant_db/.lock
 mlruns/
