@@ -273,6 +273,25 @@ def build_deterministic_fallback_response(packet: EvidencePacket) -> MaintiDocRe
     )
 
 
+def _normalize_ollama_host(raw_host: str | None) -> str:
+    """Normalise OLLAMA_HOST pour un client HTTP (remplace l'adresse de bind 0.0.0.0 par 127.0.0.1)."""
+    from urllib.parse import urlsplit
+
+    host = (raw_host or "").strip()
+    if not host:
+        return "http://127.0.0.1:11434"
+    if not host.startswith(("http://", "https://")):
+        host = f"http://{host}"
+
+    parts = urlsplit(host)
+    hostname = parts.hostname or "127.0.0.1"
+    if hostname in {"0.0.0.0", "::"}:
+        hostname = "127.0.0.1"
+    port = parts.port or (11434 if parts.scheme == "http" else None)
+    netloc = f"{hostname}:{port}" if port else hostname
+    return f"{parts.scheme}://{netloc}"
+
+
 def generate_grounded_answer(
     packet: EvidencePacket,
     model_name: str | None = None,
@@ -286,7 +305,7 @@ def generate_grounded_answer(
     import os
 
     resolved_model = model_name or os.environ.get("OLLAMA_MODEL", "qwen3:8b")
-    resolved_host = ollama_host or os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434")
+    resolved_host = _normalize_ollama_host(ollama_host or os.environ.get("OLLAMA_HOST"))
     if not packet.selected_elements:
         resp = build_deterministic_fallback_response(packet)
         return resp, resp.model_dump_json(indent=2)
