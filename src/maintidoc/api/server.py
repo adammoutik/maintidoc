@@ -117,7 +117,8 @@ def create_app(
         return {
             "status": "ok",
             "service": "maintidoc-api",
-            "default_ollama_model": os.environ.get("OLLAMA_MODEL", "qwen3:8b"),
+            "default_ollama_model": os.environ.get("OLLAMA_MODEL", "qwen3-vl:2b"),
+            "qdrant_mode": "server" if os.environ.get("QDRANT_URL") else "local",
         }
 
     @application.post("/auth/login")

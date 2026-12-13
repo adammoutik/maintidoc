@@ -20,6 +20,35 @@ from maintidoc.retrieval.hybrid_search import tokenize_for_bm25
 
 logger = logging.getLogger(__name__)
 
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+
+
+def resolve_extracted_image_path(
+    image_path: str | None,
+    document_id: str | None = None,
+    element_id: str | None = None,
+) -> Path | None:
+    """Résout un chemin d'image extrait de manière portable (Windows hôte <-> Linux Docker)."""
+    if image_path:
+        direct = Path(image_path)
+        if direct.is_file():
+            return direct
+        normalized = image_path.replace("\\", "/")
+        marker = "data/extracted/"
+        if marker in normalized:
+            rel = normalized.split(marker, 1)[1].lstrip("/")
+            for base in (Path.cwd() / "data" / "extracted", _REPO_ROOT / "data" / "extracted"):
+                cand = base / rel
+                if cand.is_file():
+                    return cand
+
+    if document_id and element_id:
+        for base in (Path.cwd() / "data" / "extracted", _REPO_ROOT / "data" / "extracted"):
+            cand = base / document_id / "images" / f"{element_id}.png"
+            if cand.is_file():
+                return cand
+    return None
+
 
 def _normalize_citation_item(item: Any, default_doc_id: str = "SAN-MAN-001") -> CitationReference | None:
     """Convertit une citation brute (dict ou chaîne `doc:pXX:elem`) en `CitationReference`."""
@@ -80,20 +109,25 @@ def parse_maintidoc_json(raw_text: str, default_doc_id: str = "SAN-MAN-001") -> 
             if norm is not None:
                 norm_citations.append(norm)
 
-    status = data.get("status", "answered")
-    if status not in ("answered", "needs_clarification", "insufficient_evidence"):
+    raw_status = str(data.get("status", "answered")).strip().lower()
+    if raw_status in ("ok", "success", "valid", "answered") and str(data.get("answer", "")).strip():
+        status = "answered"
+    elif raw_status in ("answered", "needs_clarification", "insufficient_evidence"):
+        status = raw_status
+    else:
         status = "needs_clarification"
+
+    raw_clarif = data.get("clarification_question")
+    clarification_q = (
+        raw_clarif.strip() if isinstance(raw_clarif, str) and raw_clarif.strip() else None
+    )
 
     return MaintiDocResponse(
         status=status,
         answer=str(data.get("answer", "")).strip(),
         citations=norm_citations,
         uncertainties=[str(u) for u in (data.get("uncertainties") or []) if u],
-        clarification_question=(
-            str(data["clarification_question"]).strip()
-            if data.get("clarification_question")
-            else None
-        ),
+        clarification_question=clarification_q,
         proposed_action=data.get("proposed_action") if isinstance(data.get("proposed_action"), dict) else None,
     )
 
@@ -172,7 +206,12 @@ class CitationValidator:
                 and page_matches
                 and target_meta.get("modality") == "schema"
                 and target_meta.get("image_path")
-                and not Path(target_meta["image_path"]).is_file()
+                and resolve_extracted_image_path(
+                    target_meta.get("image_path"),
+                    document_id=cit.document_id,
+                    element_id=cit.element_id,
+                )
+                is None
             ):
                 reasons.append(f"Fichier image introuvable pour la figure {cit.element_id}.")
 
@@ -300,11 +339,12 @@ def generate_grounded_answer(
     num_ctx: int = 8192,
     num_predict: int = 1200,
     fallback_on_error: bool = True,
+    mcp_context: str = "",
 ) -> tuple[MaintiDocResponse, str]:
     """Appelle Ollama avec le paquet de preuves et valide la sortie avec `MaintiDocResponse`."""
     import os
 
-    resolved_model = model_name or os.environ.get("OLLAMA_MODEL", "qwen3:8b")
+    resolved_model = model_name or os.environ.get("OLLAMA_MODEL", "qwen3-vl:2b")
     resolved_host = _normalize_ollama_host(ollama_host or os.environ.get("OLLAMA_HOST"))
     if not packet.selected_elements:
         resp = build_deterministic_fallback_response(packet)
@@ -320,6 +360,20 @@ def generate_grounded_answer(
         if isinstance(loaded, dict) and loaded.get("system_prompt"):
             system_prompt = str(loaded["system_prompt"])
 
+    is_compact_vlm = "2b" in resolved_model.lower()
+    prompt_packet = packet
+    if is_compact_vlm:
+        trimmed_elems = [
+            el.model_copy(update={"text": el.text[:1400]})
+            for el in packet.selected_elements[:5]
+        ]
+        prompt_packet = packet.model_copy(
+            update={
+                "selected_elements": trimmed_elems,
+                "selected_images": packet.selected_images[:1],
+            }
+        )
+
     allowed_list = [
         {
             "document_id": m["document_id"],
@@ -328,23 +382,64 @@ def generate_grounded_answer(
             "modality": m["modality"],
         }
         for m in packet.allowed_citations.values()
+        if not is_compact_vlm
+        or any(
+            el.document_id == m["document_id"] and el.element_id == m["element_id"]
+            for el in prompt_packet.selected_elements
+        )
     ]
-    evidence_str = format_evidence_for_prompt(packet)
+    evidence_str = format_evidence_for_prompt(prompt_packet)
+    mcp_section = (
+        f"DONNÉES CMMS / MCP RÉCUPÉRÉES :\n{mcp_context.strip()}\n\n"
+        if mcp_context and mcp_context.strip()
+        else ""
+    )
+    mcp_instruction = (
+        "- Si des données CMMS / MCP (historique d'interventions, tickets ouverts) sont fournies et pertinentes pour la demande, "
+        "présente-les en priorité de façon claire et concise, puis complète uniquement avec les preuves documentaires utiles sans décrire des schémas hors sujet.\n"
+        if mcp_section
+        else ""
+    )
     user_prompt = (
         f"QUESTION DU TECHNICIEN :\n{packet.query}\n\n"
+        f"{mcp_section}"
         f"PREUVES DOCUMENTAIRES RÉCUPÉRÉES :\n{evidence_str}\n\n"
         f"CITATIONS AUTORISÉES (utilise exclusivement ces triplets document_id / page / element_id) :\n"
         f"{json.dumps(allowed_list, ensure_ascii=False, indent=2)}\n\n"
-        "Réponds strictement avec un objet JSON contenant : "
+        "Consignes de réponse :\n"
+        f"{mcp_instruction}"
+        "- Si les preuves apportent des éléments utiles (ex: codes d'alarme AL-01/AL-02/AL-04, tableaux ou schémas), "
+        "réponds avec `status`: \"answered\", synthétise ces faits en français, cite au moins une référence de `CITATIONS AUTORISÉES` dans `citations`, "
+        "et place les précisions manquantes éventuelles dans `uncertainties`.\n"
+        "- Réponds strictement avec un objet JSON contenant : "
         "`status` ('answered', 'needs_clarification', ou 'insufficient_evidence'), "
         "`answer` (en français), `citations` (liste d'objets {document_id, page, element_id}), "
         "`uncertainties` (liste de chaînes), `clarification_question` (chaîne ou null), `proposed_action` (null)."
     )
 
     image_bytes_list: list[bytes] = []
-    for im_cand in packet.selected_images:
-        if im_cand.image_path and Path(im_cand.image_path).is_file():
-            image_bytes_list.append(Path(im_cand.image_path).read_bytes())
+    for im_cand in prompt_packet.selected_images:
+        resolved_img = resolve_extracted_image_path(
+            im_cand.image_path,
+            document_id=im_cand.document_id,
+            element_id=im_cand.element_id,
+        )
+        if resolved_img is not None:
+            raw_img_bytes = resolved_img.read_bytes()
+            try:
+                import io
+                from PIL import Image
+
+                with Image.open(io.BytesIO(raw_img_bytes)) as pil_im:
+                    if pil_im.width > 1024 or pil_im.height > 1024:
+                        pil_im = pil_im.convert("RGB")
+                        pil_im.thumbnail((1024, 1024))
+                        buf = io.BytesIO()
+                        pil_im.save(buf, format="PNG")
+                        raw_img_bytes = buf.getvalue()
+            except Exception:
+                pass
+            image_bytes_list.append(raw_img_bytes)
 
     try:
         from ollama import Client
@@ -354,30 +449,55 @@ def generate_grounded_answer(
         if image_bytes_list:
             user_msg["images"] = image_bytes_list
 
-        schema = MaintiDocResponse.model_json_schema()
-        try:
-            result = client.chat(
-                model=resolved_model,
-                messages=[{"role": "system", "content": system_prompt}, user_msg],
-                think=False,
-                format=schema,
-                options={"temperature": 0, "num_ctx": num_ctx, "num_predict": num_predict},
-            )
-        except Exception:
-            # Certains modèles texte seuls (ex: qwen3:8b) refusent le champ `images`
-            user_msg.pop("images", None)
-            result = client.chat(
-                model=resolved_model,
-                messages=[{"role": "system", "content": system_prompt}, user_msg],
-                think=False,
-                format=schema,
-                options={"temperature": 0, "num_ctx": num_ctx, "num_predict": num_predict},
-            )
+        is_qwen3_thinking = "qwen3" in resolved_model.lower()
+        effective_ctx = num_ctx
+        base_messages: list[dict[str, Any]] = [
+            {"role": "system", "content": system_prompt},
+            user_msg,
+        ]
+        if is_qwen3_thinking:
+            # Prefill vide pour empêcher qwen3-vl / qwen3 de boucler dans <think>
+            base_messages.append({"role": "assistant", "content": "<think>\n</think>\n"})
 
-        raw_content = result.message.content or ""
-        default_doc = packet.selected_elements[0].document_id
-        parsed = parse_maintidoc_json(raw_content, default_doc_id=default_doc)
-        return parsed, raw_content
+        chat_options = (
+            {
+                "temperature": 0.1,
+                "repeat_penalty": 1.1,
+                "num_ctx": effective_ctx,
+                "num_predict": num_predict,
+            }
+            if is_qwen3_thinking
+            else {"temperature": 0, "num_ctx": effective_ctx, "num_predict": num_predict}
+        )
+
+        schema = MaintiDocResponse.model_json_schema()
+        raw_content = ""
+        for attempt_msgs, attempt_fmt in (
+            (base_messages, schema),
+            (base_messages, "json"),
+            (
+                [{"role": "system", "content": system_prompt}, {"role": "user", "content": user_prompt}]
+                + ([{"role": "assistant", "content": "<think>\n</think>\n"}] if is_qwen3_thinking else []),
+                "json",
+            ),
+        ):
+            try:
+                result = client.chat(
+                    model=resolved_model,
+                    messages=attempt_msgs,
+                    think=False,
+                    format=attempt_fmt,
+                    options=chat_options,
+                )
+                candidate_raw = (result.message.content or "").strip()
+                if candidate_raw:
+                    default_doc = packet.selected_elements[0].document_id
+                    parsed = parse_maintidoc_json(candidate_raw, default_doc_id=default_doc)
+                    return parsed, candidate_raw
+            except Exception as attempt_exc:
+                logger.debug("Tentative Ollama (%s, fmt=%s) échouée : %s", resolved_model, type(attempt_fmt).__name__, attempt_exc)
+
+        raise ValueError(f"Réponse vide ou invalide du modèle Ollama {resolved_model}")
     except Exception as exc:
         logger.warning("Appel Ollama (%s) non disponible ou échoué : %s", resolved_model, exc)
         if not fallback_on_error:

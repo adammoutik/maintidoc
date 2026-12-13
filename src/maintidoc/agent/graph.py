@@ -61,6 +61,13 @@ _AMBIGUOUS_KEYWORDS = re.compile(
 )
 
 
+_EQ_ID_TO_FAMILY: dict[str, str] = {
+    "SAN-LAB-2000-A": "SAN-LAB-2000",
+    "HPE-MSA-2040-01": "HPE-MSA",
+    "DELL-MD3800F-02": "DELL-POWERVAULT",
+}
+
+
 def _detect_equipment_id(question: str) -> str | None:
     for eq_id, pat in _EQUIPMENT_PATTERNS:
         if pat.search(question):
@@ -223,10 +230,16 @@ def build_maintidoc_graph(
             except Exception:
                 query_img = None
 
+        effective_eq_types = state.get("equipment_types")
+        if not effective_eq_types and attempts == 1:
+            detected_eq = state.get("detected_equipment_id")
+            if detected_eq and detected_eq in _EQ_ID_TO_FAMILY:
+                effective_eq_types = [_EQ_ID_TO_FAMILY[detected_eq]]
+
         search_filter = SearchFilter(
             user_id=state.get("user_id", "tech_demo"),
             user_groups=state.get("user_groups") or ["tech_n1"],
-            equipment_types=state.get("equipment_types"),
+            equipment_types=effective_eq_types,
             document_ids=state.get("document_ids"),
         )
 
@@ -382,32 +395,67 @@ def build_maintidoc_graph(
                 "trace_steps": _trace(state, "generate_and_verify", "Aucune preuve -> insufficient_evidence."),
             }
 
+        hist = state.get("mcp_history")
+        open_t = state.get("mcp_open_tickets")
+        mcp_lines: list[str] = []
+        if hist and hist.get("ok"):
+            eq_lbl = hist.get("equipment_id", "équipement")
+            items = hist.get("history") or []
+            if items:
+                mcp_lines.append(f"Historique des interventions pour {eq_lbl} ({len(items)}) :")
+                for h in items:
+                    mcp_lines.append(
+                        f"- {h.get('intervention_id')} | {str(h.get('date', ''))[:10]} | {h.get('category')} | {h.get('summary')}"
+                    )
+            else:
+                mcp_lines.append(f"Historique des interventions pour {eq_lbl} : aucune intervention enregistrée.")
+        if open_t and open_t.get("ok"):
+            eq_lbl = open_t.get("equipment_id", "équipement")
+            t_items = open_t.get("open_tickets") or []
+            if t_items:
+                mcp_lines.append(f"Tickets ouverts pour {eq_lbl} ({len(t_items)}) :")
+                for t in t_items:
+                    mcp_lines.append(
+                        f"- {t.get('ticket_id')} | {t.get('status')} | {t.get('title')} — {t.get('description')}"
+                    )
+            else:
+                mcp_lines.append(f"Tickets ouverts pour {eq_lbl} : aucun ticket ouvert.")
+        mcp_context = "\n".join(mcp_lines)
+
         use_ollama = bool(state.get("use_ollama", True))
-        model_name = state.get("model_name") or os.environ.get("OLLAMA_MODEL", "qwen3:8b")
+        model_name = state.get("model_name") or os.environ.get("OLLAMA_MODEL", "qwen3-vl:2b")
         if use_ollama:
             model_calls += 1
             resp, _ = generate_grounded_answer(
                 packet=pkt,
                 model_name=model_name,
                 fallback_on_error=True,
+                mcp_context=mcp_context,
             )
         else:
             resp = build_deterministic_fallback_response(pkt)
 
-        # Enrichir la réponse avec le résumé factuel MCP si consulté
-        hist = state.get("mcp_history")
-        open_t = state.get("mcp_open_tickets")
+        # Enrichir la réponse avec le résumé factuel MCP si le VLM ne l'a pas déjà cité
         if hist and hist.get("ok") and hist.get("history"):
             latest = hist["history"][0]
-            mcp_note = (
-                f"\n\n**Historique MCP ({hist['equipment_id']}) :** "
-                f"Dernière intervention `{latest['intervention_id']}` ({latest['date'][:10]}) — {latest['summary']}"
+            latest_id = str(latest.get("intervention_id", ""))
+            t0_id = (
+                str(open_t["open_tickets"][0].get("ticket_id", ""))
+                if (open_t and open_t.get("ok") and open_t.get("open_tickets"))
+                else ""
             )
-            if open_t and open_t.get("ok") and open_t.get("open_tickets"):
-                t0 = open_t["open_tickets"][0]
-                mcp_note += f"\n**Ticket déjà ouvert :** `{t0['ticket_id']}` — {t0['title']}"
-            if mcp_note not in resp.answer:
-                resp = resp.model_copy(update={"answer": resp.answer + mcp_note})
+            already_has_hist = bool(latest_id and latest_id in resp.answer)
+            already_has_ticket = (not t0_id) or (t0_id in resp.answer)
+            if not (already_has_hist and already_has_ticket):
+                mcp_note = (
+                    f"\n\n**Historique MCP ({hist['equipment_id']}) :** "
+                    f"Dernière intervention `{latest['intervention_id']}` ({latest['date'][:10]}) — {latest['summary']}"
+                )
+                if open_t and open_t.get("ok") and open_t.get("open_tickets"):
+                    t0 = open_t["open_tickets"][0]
+                    mcp_note += f"\n**Ticket déjà ouvert :** `{t0['ticket_id']}` — {t0['title']}"
+                if mcp_note not in resp.answer:
+                    resp = resp.model_copy(update={"answer": resp.answer + mcp_note})
 
         rep = active_validator.validate_response(resp, pkt)
         return {
@@ -565,7 +613,7 @@ class MaintiDocAgent:
             "user_groups": user_groups if user_groups is not None else ["tech_n1"],
             "equipment_types": equipment_types,
             "document_ids": document_ids,
-            "model_name": model_name or os.environ.get("OLLAMA_MODEL", "qwen3:8b"),
+            "model_name": model_name or os.environ.get("OLLAMA_MODEL", "qwen3-vl:2b"),
             "use_ollama": use_ollama,
             "trace_steps": [],
         }

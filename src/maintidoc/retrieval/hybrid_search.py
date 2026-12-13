@@ -23,6 +23,29 @@ from maintidoc.storage.vector_store import MaintiDocVectorStore
 
 logger = logging.getLogger(__name__)
 
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+
+
+def _resolve_image_path(image_path: str | None, document_id: str, element_id: str) -> Path | None:
+    """Résout un chemin d'image extrait (Windows hôte <-> Linux Docker)."""
+    if image_path:
+        direct = Path(image_path)
+        if direct.is_file():
+            return direct
+        normalized = image_path.replace("\\", "/")
+        marker = "data/extracted/"
+        if marker in normalized:
+            rel = normalized.split(marker, 1)[1].lstrip("/")
+            for base in (Path.cwd() / "data" / "extracted", _REPO_ROOT / "data" / "extracted"):
+                cand = base / rel
+                if cand.is_file():
+                    return cand
+    for base in (Path.cwd() / "data" / "extracted", _REPO_ROOT / "data" / "extracted"):
+        cand = base / document_id / "images" / f"{element_id}.png"
+        if cand.is_file():
+            return cand
+    return None
+
 # Dictionnaire léger d'expansion FR -> EN pour la branche visuelle CLIP ViT-B/32
 _FR_TO_EN_VISUAL_TERMS: dict[str, str] = {
     "voyant": "LED indicator light",
@@ -373,13 +396,11 @@ class HybridMultimodalRetriever:
                 continue
 
             if cand.modality in (ModalityType.SCHEMA.value, ModalityType.IMAGE.value):
-                if (
-                    len(selected_images) < max_images
-                    and cand.image_path
-                    and Path(cand.image_path).is_file()
-                ):
-                    selected_images.append(cand)
-                    selected_elements.append(cand)
+                resolved_img = _resolve_image_path(cand.image_path, cand.document_id, cand.element_id)
+                if len(selected_images) < max_images and resolved_img is not None:
+                    img_cand = cand.model_copy(update={"image_path": str(resolved_img)})
+                    selected_images.append(img_cand)
+                    selected_elements.append(img_cand)
             else:
                 if len(selected_elements) >= max_elements or used_chars >= max_chars:
                     continue
@@ -393,16 +414,21 @@ class HybridMultimodalRetriever:
         # Si aucune image n'a encore été retenue mais qu'un schéma existe sur l'une des pages retenues, l'ajouter
         if len(selected_images) < max_images and visual_hits:
             for cand in candidates:
+                resolved_img = (
+                    _resolve_image_path(cand.image_path, cand.document_id, cand.element_id)
+                    if cand.modality in (ModalityType.SCHEMA.value, ModalityType.IMAGE.value)
+                    else None
+                )
                 if (
                     cand.modality in (ModalityType.SCHEMA.value, ModalityType.IMAGE.value)
-                    and cand not in selected_images
+                    and all(s.element_id != cand.element_id or s.document_id != cand.document_id for s in selected_images)
                     and (cand.document_id, cand.page) in retained_pages
-                    and cand.image_path
-                    and Path(cand.image_path).is_file()
+                    and resolved_img is not None
                 ):
-                    selected_images.append(cand)
-                    if cand not in selected_elements:
-                        selected_elements.append(cand)
+                    img_cand = cand.model_copy(update={"image_path": str(resolved_img)})
+                    selected_images.append(img_cand)
+                    if all(s.element_id != cand.element_id or s.document_id != cand.document_id for s in selected_elements):
+                        selected_elements.append(img_cand)
                     if len(selected_images) >= max_images:
                         break
 
