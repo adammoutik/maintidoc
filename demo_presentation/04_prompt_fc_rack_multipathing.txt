@@ -1,0 +1,1 @@
+En salle serveur, voici le brassage fibre optique reliant nos hôtes à la baie SAN-LAB-2000-A. Explique le rôle du zoning et des deux fabrics redondants (Fabric A et Fabric B) en cas de perte d'un chemin Fibre Channel.

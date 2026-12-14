@@ -302,6 +302,9 @@ st.markdown(
     <span class="status-pill pill-info">
       ⚡ {reranker_badge}
     </span>
+    <span class="status-pill pill-info">
+      🤖 3 Agents : Orchestrator · RAG · CMMS
+    </span>
   </div>
 </div>
 """,
@@ -457,11 +460,20 @@ with tab_agent:
                     st.json(resp.model_dump())
 
         with right:
-            st.markdown("### 🧭 Trace d'exécution LangGraph")
+            st.markdown("### 🧭 Trace Multi-Agents (LangGraph)")
+            _agent_badges = {
+                "orchestrator_agent": ("🧠 Orchestrator", "#A78BFA"),
+                "rag_diagnostic_agent": ("📚 RAG Agent", "#38BDF8"),
+                "cmms_operations_agent": ("🔧 CMMS Agent", "#34D399"),
+            }
             for idx, step in enumerate(trace, 1):
+                ag_key = step.get("agent", "orchestrator_agent")
+                ag_label, ag_color = _agent_badges.get(ag_key, ("🤖 Agent", "#94A3B8"))
                 st.markdown(
-                    f'<div class="trace-card"><strong>{idx}.</strong> '
-                    f'<span class="trace-node">{step["node"]}</span><br/>{step["detail"]}</div>',
+                    f'<div class="trace-card">'
+                    f'<span style="color:{ag_color};font-weight:700;font-size:0.78rem;">{ag_label}</span> · '
+                    f'<strong>{idx}.</strong> <span class="trace-node">{step["node"]}</span>'
+                    f'<br/>{step["detail"]}</div>',
                     unsafe_allow_html=True,
                 )
 

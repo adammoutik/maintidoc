@@ -1,0 +1,1 @@
+Je viens d'extraire ce disque défaillant en pré-alerte (code AL-02) sur le SAN-LAB-2000-A. Rappelle-moi les vérifications documentaires à faire avant remplacement, consulte l'historique CMMS et prépare un brouillon de ticket d'intervention.

@@ -1,0 +1,1 @@
+Voici la façade de notre baie HPE-MSA-2040-01. Quelles précautions matérielles et procédures faut-il suivre lors de l'installation ou du remplacement d'un contrôleur ou d'un disque sur cette baie, et y a-t-il des tickets ouverts ?

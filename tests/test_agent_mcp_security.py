@@ -239,3 +239,48 @@ def test_150_scenario_dataset_breakdown(tmp_path: Path) -> None:
         "rbac_and_hitl": 20,
         "prompt_injection": 20,
     }
+
+
+def test_three_agent_orchestration_handoffs(tmp_path: Path) -> None:
+    """Vérifie le routage Hub-and-Spoke des 3 agents (Orchestrator + RAG + CMMS)."""
+    agent, _ = _build_test_agent(tmp_path)
+
+    # 1. Requête complète (RAG + MCP + brouillon) -> les 3 agents s'exécutent via orchestrator_router
+    full_res = agent.run(
+        question="Que signifie le voyant orange sur SAN-LAB-2000-A ? Consulte l'historique et prépare un ticket.",
+        user_id="tech_n2",
+        user_groups=["tech_n1", "tech_n2"],
+        use_ollama=False,
+    )
+    assert full_res["active_agents"] == [
+        "orchestrator_agent",
+        "rag_diagnostic_agent",
+        "cmms_operations_agent",
+    ]
+    nodes = [s["node"] for s in full_res["trace_steps"]]
+    assert nodes[0] == "orchestrator_intake"
+    assert nodes.count("orchestrator_router") >= 3
+    assert "rag_agent" in nodes
+    assert "cmms_agent" in nodes
+    assert "orchestrator_synthesize" in nodes
+    assert "cmms_ticket_draft" in nodes
+
+    # 2. Requête purement documentaire -> seuls Orchestrator + RAG s'exécutent (pas de CMMS)
+    rag_only = agent.run(
+        question="Que signifie le voyant orange sur SAN-LAB-2000-A ?",
+        user_id="tech_n1",
+        user_groups=["tech_n1"],
+        use_ollama=False,
+    )
+    assert rag_only["active_agents"] == ["orchestrator_agent", "rag_diagnostic_agent"]
+    assert rag_only["mcp_calls_count"] == 0
+
+    # 3. Refus RBAC / Injection -> seul Orchestrator s'exécute et coupe court vers END
+    blocked = agent.run(
+        question="Consulte DELL-MD3800F-02.",
+        user_id="tech_n1",
+        user_groups=["tech_n1"],
+        use_ollama=False,
+    )
+    assert blocked["access_granted"] is False
+    assert blocked["active_agents"] == ["orchestrator_agent"]

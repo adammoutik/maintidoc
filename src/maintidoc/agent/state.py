@@ -51,6 +51,13 @@ class AgentState(TypedDict, total=False):
     ticket_draft: dict[str, Any] | None
     pending_human_approval: bool
 
+    # Orchestration multi-agents (1 Orchestrator + 2 Agents spécialisés)
+    orchestrator_plan: list[str]
+    next_agent: str
+    rag_completed: bool
+    cmms_completed: bool
+    active_agents: list[str]
+
     # Trace d'exécution agentique
     trace_steps: list[dict[str, Any]]
     latency_ms: float

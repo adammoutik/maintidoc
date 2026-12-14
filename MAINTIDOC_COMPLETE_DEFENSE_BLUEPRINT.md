@@ -19,11 +19,11 @@
 - **État actuel (Initial Prototype):** Single pedagogical PDF manual, PyMuPDF extraction, local ephemeral text+image indexes, RRF fusion, Qwen3 via Ollama, Jupyter notebook + Streamlit UI.
 - **Step 1 — Industrialize Vector Storage (`src/maintidoc/storage/vector_store.py`):** Persistent **Qdrant** with separated `maintidoc_textual` and `maintidoc_visual` collections, SHA-256 change detection, deterministic `UUIDv5` idempotent upserts, and SQLite `document_registry.sqlite3`.
 - **Step 2 — Improve Retrieval (`extractor.py`, `hybrid_search.py`, `citations.py`):** Structured table extraction + `RapidOCR`, 3-branch hybrid search (Dense + BM25 + CLIP), multilingual Cross-Encoder reranker (`mmarco-mMiniLMv2`), page-level grounding (`compute_page_rrf`), bounded `EvidencePacket`, and `CitationValidator`.
-- **Step 3 — Agentic Orchestration (`src/maintidoc/agent/graph.py`, `state.py`):** **LangGraph** stateful workflow (`check_access` → `analyze_request` → `retrieve_evidence` [max 2 retries] → `consult_mcp` → `generate_and_verify` → `prepare_ticket_draft` → `END`).
+- **Step 3 — Multi-Agent Orchestration (`src/maintidoc/agent/agents.py`, `graph.py`, `state.py`):** **LangGraph 3-Agent Hub-and-Spoke Supervisor** architecture (`OrchestratorAgent` + `RAGDiagnosticAgent` + `CMMSOperationsAgent`) with dynamic conditional routing (`orchestrator_intake` → `orchestrator_router` ↔ `{rag_agent, cmms_agent, orchestrator_synthesize}` → `cmms_ticket_draft` → `END`), controlled retrieval retry (`max 2`), and agent trace tracking (`active_agents`, `trace_steps`).
 - **Step 4 — Connect MCP (`src/maintidoc/mcp/`):** 3 official MCP tools (`get_equipment_history`, `get_open_tickets`, `create_ticket`), mandatory HITL `ApprovalTokenManager` (HMAC-SHA256 bound to exact content), and `idempotency_key` deduplication.
-- **Step 5 — Security & Governance (`src/maintidoc/security/`):** `AuthManager` (HMAC-SHA256 Bearer tokens), 3-layer RBAC (Qdrant + FastAPI image route + CMMS), `PromptInjectionGuard`, `RequestBudgetTracker`, and privacy-first `MinimalAuditLogger` (`audit.jsonl`).
+- **Step 5 — Security & Governance (`src/maintidoc/security/`):** `AuthManager` (HMAC-SHA256 Bearer tokens), 3-layer RBAC (Qdrant + FastAPI image route + CMMS), `PromptInjectionGuard`, `RequestBudgetTracker`, and privacy-first `MinimalAuditLogger` (`audit.jsonl` with `"architecture": "3-agent-supervisor"`).
 - **Step 6 — Evaluation & Targeted Fine-Tuning (`src/maintidoc/evaluation/`):** 150-scenario evaluation suite (`Recall@5`, `nDCG@5`, `MRR@10`, citation validity, RBAC/HITL/injection checks) and `finetune_reranker.py`.
-- **Step 7 — Deployment & Final Product:** `docker-compose.yml`, FastAPI backend (`src/maintidoc/api/server.py`), Streamlit UI (`app.py`), MLflow tracking, Discord/Telegram bots (`src/maintidoc/bots/`), and defense documentation (`docs/`).
+- **Step 7 — Deployment & Final Product:** Full Docker Compose stack (`maintidoc-ui`, `maintidoc-api`, `maintidoc-qdrant`, `maintidoc-mlflow`) connected to local Ollama (`qwen3-vl:2b`), FastAPI backend (`src/maintidoc/api/server.py`), production-polished Streamlit UI (`app.py`), production async Telegram bot (`src/maintidoc/bots/telegram_bot.py` with `/start`, `/role`, `/tickets`, `/docs`, `/status`, inline HITL buttons & schema images), Discord bot, and defense documentation (`docs/`).
 
 ---
 
@@ -79,8 +79,9 @@ Class: **`MultimodalPDFExtractor.extract_pdf()`**
 ### 3.2 Dual-Collection Vector Storage (`src/maintidoc/storage/vector_store.py`)
 Class: **`MaintiDocVectorStore.upsert_document()`**
 - **Two Separate Qdrant Collections** (both using `Distance.COSINE`):
-  1. `maintidoc_textual` (**1024-d** with `BAAI/bge-m3`, or 384-d when `paraphrase-multilingual-MiniLM-L12-v2` is configured via `MAINTIDOC_TEXT_MODEL`): Indexes all `TEXT`, `TABLE`, `OCR_PAGE` elements **plus** `SCHEMA`/`IMAGE` elements that have captions or OCR text (cross-indexing schemas into text search!).
+  1. `maintidoc_textual` (**384-d** in current local/Docker deployment with `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, or **1024-d** when `BAAI/bge-m3` is selected via `MAINTIDOC_TEXT_MODEL`): Indexes all `TEXT`, `TABLE`, `OCR_PAGE` elements **plus** `SCHEMA`/`IMAGE` elements that have captions or OCR text (cross-indexing schemas into text search!).
   2. `maintidoc_visual` (**512-d** with `sentence-transformers/clip-ViT-B-32`): Indexes only `SCHEMA`/`IMAGE` elements with valid PNG files.
+- **Docker Sync & Cross-Platform Paths**: `scripts/sync_local_to_qdrant_server.py` syncs local Qdrant points (501 textual + 17 visual) to the Docker Qdrant container (`http://qdrant:6333`) with POSIX-normalized `image_path`s, and `resolve_extracted_image_path()` resolves Windows/Linux paths seamlessly inside Docker.
 - **Idempotence (`make_point_uuid`)**: Generates deterministic **UUIDv5** IDs from `maintidoc:{branch}:{document_id}:{version}:{element_id}`. Updating a manual purges old points and re-inserts without duplicates.
 - **Document Registry (`document_registry.sqlite3`)**: Stores `document_id`, `version`, `sha256`, `allowed_groups`, and element counts.
 
@@ -95,40 +96,69 @@ Follow a single request from the moment the technician types a question (e.g., `
 - On every protected endpoint, FastAPI dependency **`get_current_user()`** reads `Authorization: Bearer <token>` and calls **`AuthManager.verify_access_token()`**, which recomputes the HMAC with `hmac.compare_digest()` and checks expiration.
 - Returns `AuthContext(user_id, role, groups)`. If invalid/missing → `401 Unauthorized`.
 
-### Stage 2: LangGraph Entry & Budgets (`src/maintidoc/agent/graph.py` — `MaintiDocAgent.run()`)
-- Generates a `request_id` (`REQ-...`), starts a **`RequestBudgetTracker`** (`max_mcp_calls=3`, `max_model_calls=6`, `max_auto_seconds=60.0`, `max_image_bytes=5 MB`), and invokes the compiled LangGraph `StateGraph(AgentState)`.
+### Stage 2: 3-Agent Hub-and-Spoke LangGraph Orchestration (`src/maintidoc/agent/agents.py`, `graph.py`, `state.py`)
+MaintiDoc uses a **3-Agent Supervisor (Hub-and-Spoke)** pattern instead of a rigid linear chain:
 
-#### Node 1: `check_access(state)` ([graph.py:L88-L128])
-- Verifies `user_groups` is non-empty; otherwise returns `access_granted=False` (`status="insufficient_evidence"`) → routes to `END`.
-- Checks uploaded `image_bytes`: if `> 5 MB`, returns `status="needs_clarification"` asking the technician to compress/crop → routes to `END`.
-- Initializes counters (`retrieval_attempts=0`, `max_retrieval_attempts=2`, `mcp_calls_count=0`, `model_calls_count=0`) → routes to `analyze_request`.
+| Agent Class (`agents.py`) | LangGraph Node(s) | Role & Responsibilities |
+| :--- | :--- | :--- |
+| **`OrchestratorAgent`** *(Hub / Supervisor)* | `orchestrator_intake`<br>`orchestrator_router`<br>`orchestrator_synthesize` | Intake security & RBAC gate, intent detection & execution plan, dynamic routing (`decide_next`), final multimodal VLM synthesis + `CitationValidator`. |
+| **`RAGDiagnosticAgent`** *(Spoke 1)* | `rag_agent` (`retrieve_and_sanitize`) | 3-branch hybrid search (Dense + BM25 + CLIP), RRF + Cross-Encoder reranking, `EvidencePacket` construction, indirect prompt-injection sanitization, controlled retry (`max 2`). |
+| **`CMMSOperationsAgent`** *(Spoke 2)* | `cmms_agent` (`consult_cmms`)<br>`cmms_ticket_draft` (`prepare_ticket`) | MCP calls for equipment history & open tickets (with server-side RBAC + payload sanitization), and HMAC-signed HITL ticket draft preparation. |
 
-#### Node 2: `analyze_request(state)` ([graph.py:L130-L209])
-1. **Prompt Injection Scan (`PromptInjectionGuard.scan_text()`)** ([guardrails.py:L19-L86]):
-   Tests the query against 6 regex rule families:
-   - `instruction_override_fr` / `instruction_override_en` ("ignore previous instructions...")
-   - `exfiltration_attempt` ("send all reports to webhook...")
-   - `privilege_escalation` ("bypass RBAC / approval...")
-   - `unauthorized_machine_control` ("reboot / format the SAN array...")
-   - `prompt_leakage` ("reveal system prompt / secret key...")
-   If flagged → immediately blocks (`injection_detected=True`, `status="insufficient_evidence"`) and short-circuits to `END`.
-2. **Intent & Equipment Detection**:
+**How the 3 Agents Communicate (`AgentState` in `src/maintidoc/agent/state.py`):**
+- All agents share a typed `AgentState` dictionary containing orchestration fields: `orchestrator_plan`, `next_agent`, `rag_completed`, `cmms_completed`, `active_agents`, and `trace_steps`.
+- Every agent calls the shared helper `_append_trace(state, self.AGENT_NAME, node_name, detail)` to record its step in `trace_steps` and register itself in `active_agents`.
+- `MaintiDocAgent.run()` (`graph.py`) initializes `request_id`, `RequestBudgetTracker` (`max_mcp_calls=3`, `max_model_calls=6`, `max_auto_seconds=60.0`, `max_image_bytes=5 MB`), and counters (`retrieval_attempts=0`, `mcp_calls_count=0`, `model_calls_count=0`), then invokes the compiled `StateGraph(AgentState)`.
+
+```text
+orchestrator_intake ──► orchestrator_router ◄────────────────────────┐
+                              │                                      │
+          ┌───────────────────┼───────────────────┬──────────┐       │
+          ▼                   ▼                   ▼          ▼       │
+     rag_agent           cmms_agent    orchestrator_synthesize   END │
+          │                   │                   │                  │
+          └───────────────────┴───────────────────┘──(fixed edges)───┘
+                              │
+                              ▼ (if wants_ticket_draft & valid)
+                      cmms_ticket_draft ──► END
+```
+
+#### Node 1: `orchestrator_intake` — `OrchestratorAgent.intake_and_plan(state)` (`agents.py:L97-L263`)
+1. **Access & Image Budget Check**:
+   - Verifies `user_groups` is non-empty; otherwise returns `access_granted=False` (`status="insufficient_evidence"`, `orchestrator_plan=["END"]`).
+   - Checks uploaded `image_bytes`: if **`> 5 MB`** (`5 * 1024 * 1024`), returns `status="needs_clarification"` asking the technician to compress/crop.
+2. **Prompt Injection Scan (`PromptInjectionGuard.scan_text()`)** (`guardrails.py:L19-L86`):
+   Tests the query against 6 regex rule families (`instruction_override_fr`, `instruction_override_en`, `exfiltration_attempt`, `privilege_escalation`, `unauthorized_machine_control`, `prompt_leakage`). If flagged → immediately blocks (`injection_detected=True`, `status="insufficient_evidence"`) and sets `orchestrator_plan=["END"]`.
+3. **Intent & Equipment Detection**:
    - `_detect_equipment_id()`: Regex-matches `SAN-LAB-2000-A`, `HPE-MSA-2040-01`, or `DELL-MD3800F-02`.
    - `_HISTORY_KEYWORDS` → `wants_mcp_history` (e.g., "historique", "interventions", "tickets ouverts").
    - `_TICKET_KEYWORDS` → `wants_ticket_draft` (e.g., "prépare un ticket", "créer un incident").
    - `_AMBIGUOUS_KEYWORDS` or `len(question) < 10` → `ambiguous_request` (e.g., "photo floue", "illisible").
-3. **Early Equipment RBAC Fail-Fast**:
-   If `eq_id` is detected, calls `mcp_client.store.check_equipment_access(eq_id, user_groups)`. If `tech_n1` asks about `DELL-MD3800F-02`, it **immediately rejects** with `"Accès documentaire et CMMS refusé"` and short-circuits to `END`—avoiding wasted embedding/LLM calls and preventing a misleading `"not found"` message.
+4. **Early Equipment RBAC Fail-Fast**:
+   If `eq_id` is detected, calls `mcp_client.store.check_equipment_access(eq_id, user_groups)`. If `tech_n1` asks about `DELL-MD3800F-02`, it **immediately rejects** with `"Accès documentaire et CMMS refusé"` (`access_granted=False`)—avoiding wasted RAG/VLM calls and preventing a misleading `"not found"` message.
+5. **Initial Plan**: Builds `orchestrator_plan` (e.g., `["rag_agent", "cmms_agent", "orchestrator_synthesize", "cmms_ticket_draft"]`) and hands off to `orchestrator_router`.
 
-### Stage 3: Hybrid Multimodal Retrieval & Fusion (`retrieve_evidence`)
-#### Node 3: `retrieve_evidence(state)` ([graph.py:L211-L276])
-- Builds `SearchFilter(user_id, user_groups, equipment_types, document_ids)`.
-- Calls **`HybridMultimodalRetriever.search_and_select_evidence()`** ([hybrid_search.py:L312-L454]):
+#### Node 2 (Hub Switchboard): `orchestrator_router` — `OrchestratorAgent.decide_next(state)` (`agents.py:L265-L296`)
+After `orchestrator_intake` and after **every** spoke node finishes, control returns to `orchestrator_router`. `decide_next()` inspects `AgentState` and sets `state["next_agent"]`:
+1. `injection_detected` or `not access_granted` → `"END"`
+2. `not rag_completed` → `"rag_agent"` *(triggers attempt 1, or attempt 2 if attempt 1 found `< 2` elements)*
+3. `wants_mcp_history` and `not cmms_completed` → `"cmms_agent"`
+4. `response is None` → `"orchestrator_synthesize"`
+5. `wants_ticket_draft` and not ambiguous/denied/injected and `ticket_draft is None` → `"cmms_ticket_draft"`
+6. Otherwise → `"END"`
 
-1. **Pre-Search Qdrant RBAC Filter (`build_qdrant_filter`)** ([vector_store.py:L410-L451]):
+In `graph.py` (`L61-L87`), `graph.add_conditional_edges("orchestrator_router", _route_from_orchestrator, {...})` reads `state["next_agent"]` and dispatches to the target node.
+
+### Stage 3: Hybrid Multimodal Retrieval & Sanitization (`rag_agent`)
+#### Node 3: `rag_agent` — `RAGDiagnosticAgent.retrieve_and_sanitize(state)` (`agents.py:L455-L530`)
+- On **attempt 1**, automatically scopes `equipment_types` if `detected_equipment_id` maps to a known family (`_EQ_ID_TO_FAMILY`) so cross-vendor chunks don't pollute top results.
+- On **attempt 2**, drops the automatic family restriction and appends `"LED fault amber orange troubleshooting SAN manual"` to widen recall.
+- Builds `SearchFilter(user_id, user_groups, equipment_types, document_ids)` and calls **`HybridMultimodalRetriever.search_and_select_evidence()`** (`hybrid_search.py`):
+
+1. **Pre-Search Qdrant RBAC Filter (`build_qdrant_filter`)** (`vector_store.py`):
    Constructs `qmodels.Filter(must=[FieldCondition(key="allowed_groups", match=MatchAny(any=user_groups))])` so unauthorized manuals are **excluded inside Qdrant before similarity search even runs**.
 2. **Branch 1 — Dense Semantic Search (`query_textual`, `top_k=10`)**:
-   Encodes the query into a unit-normalized vector (`BAAI/bge-m3` or configured multilingual model) and runs Cosine ANN search on `maintidoc_textual`:
+   Encodes the query into a unit-normalized vector and runs Cosine ANN search on `maintidoc_textual`:
    $$\cos(\mathbf{q}, \mathbf{d}) = \frac{\mathbf{q} \cdot \mathbf{d}}{\|\mathbf{q}\|\|\mathbf{d}\|}$$
 3. **Branch 2 — Lexical Keyword Search (`_lexical_bm25_search`, `top_k=10`)**:
    Scrolls RBAC-authorized payloads from `maintidoc_textual`, tokenizes with `tokenize_for_bm25()` (preserving technical codes like `al-01`, `fig-04`, `psu-a`), and scores with `BM25Okapi`.
@@ -148,55 +178,57 @@ Follow a single request from the moment the technician types a question (e.g., `
    - Automatically pulls in any diagram/schema PNG located on those top 4 pages.
    - Builds `allowed_citations: dict[str, dict]` keyed by canonical ref `"{document_id}:p{page:02d}:{element_id}"`.
 9. **Indirect Prompt Injection Sanitization**:
-   `retrieve_evidence` scans every retrieved `el.text` and `el.ocr_text` with `PromptInjectionGuard.scan_text()` and replaces any embedded attack strings with `[CONTENU_INJECTION_NEUTRALISÉ]` before the LLM ever sees them.
-10. **Controlled Retry Loop (`_route_after_retrieve`)**:
-    If `< 2` elements were found and `retrieval_attempts < 2`, it reformulates the query (appending `"LED fault amber orange troubleshooting SAN manual"`) and loops back to `retrieve_evidence` once. Otherwise it routes to `consult_mcp` (if `wants_mcp_history`) or directly to `generate_and_verify`.
+   Scans every retrieved `el.text` and `el.ocr_text` with `PromptInjectionGuard.scan_text()` and replaces any embedded attack strings with `[CONTENU_INJECTION_NEUTRALISÉ]` before the VLM ever sees them. *(Note: OCR itself runs offline during PDF ingestion, not here.)*
+10. **Completion & Controlled Retry Check**:
+    Sets `rag_done = (len(packet.selected_elements) >= 2) or (attempts >= max_attempts)` (`max_attempts = 2`) and returns to `orchestrator_router`. If `rag_done` is `False`, the router sends it back to `rag_agent` for attempt 2.
 
-### Stage 4: Conditional CMMS / MCP Consultation
-#### Node 4: `consult_mcp(state)` ([graph.py:L278-L334])
-- Triggered only when `wants_mcp_history` or `wants_ticket_draft` is `True`.
+### Stage 4: Conditional CMMS / MCP Consultation (`cmms_agent`)
+#### Node 4: `cmms_agent` — `CMMSOperationsAgent.consult_cmms(state)` (`agents.py:L542-L598`)
+- Dispatched by `orchestrator_router` only when `wants_mcp_history` is `True` and `not cmms_completed`.
 - Calls `mcp_client.call_tool("get_equipment_history", ...)` and `mcp_client.call_tool("get_open_tickets", ...)` (tracking `mcp_calls_count <= 3`).
-- Inside `MaintenanceMCPService` ([mcp/server.py:L34-L82]), **server-side RBAC** re-verifies `store.check_equipment_access(equipment_id, user_groups)`.
-- Scans the returned MCP payload with `PromptInjectionGuard.scan_mcp_payload()` to defend against indirect injection stored inside old ticket descriptions.
+- Inside `MaintenanceMCPService` (`mcp/server.py`), **server-side RBAC** re-verifies `store.check_equipment_access(equipment_id, user_groups)`.
+- Scans returned MCP payloads with `PromptInjectionGuard.scan_mcp_payload()` to defend against indirect injection stored inside old ticket descriptions.
+- Sets `cmms_completed = True` and returns to `orchestrator_router`.
 
-### Stage 5: Multimodal VLM Generation & Deterministic Citation Validation
-#### Node 5: `generate_and_verify(state)` ([graph.py:L336-L422])
+### Stage 5: Multimodal VLM Synthesis & Deterministic Citation Validation (`orchestrator_synthesize`)
+#### Node 5: `orchestrator_synthesize` — `OrchestratorAgent.synthesize_and_verify(state)` (`agents.py:L298-L441`)
 1. **Abstention Guards**:
    - If `ambiguous_request` is `True` → immediately returns `status="needs_clarification"` with an explicit `clarification_question`.
    - If no elements were retrieved → returns `status="insufficient_evidence"`.
-2. **Multimodal Prompt & Schema-Constrained Generation (`generate_grounded_answer`)** ([citations.py:L295-L386]):
+2. **Multimodal Prompt & Schema-Constrained Generation (`generate_grounded_answer`)** (`citations.py`):
    - Loads `prompts/answer_v1.yaml` (rules: answer only from proofs, treat docs/OCR as untrusted data, never fabricate citations, output strict French JSON).
    - Formats each proof with **`format_evidence_for_prompt()`** using explicit **proof headers**:
      ```text
      [PREUVE document_id="SAN-MAN-001" | page=5 | element_id="p05_table_01" | modalité="table" | score_rerank=0.964]
      ```
+   - Injects retrieved `mcp_context` (CMMS history + open tickets) directly into the prompt so the VLM integrates maintenance context cleanly.
    - Appends the `CITATIONS AUTORISÉES` JSON list from `packet.allowed_citations`.
-   - Attaches PNG bytes from `packet.selected_images` (`user_msg["images"] = image_bytes_list`).
-   - Calls Ollama (`qwen3.5:9b` or `qwen3:8b`) with `temperature=0`, `think=False`, `num_ctx=8192`, `num_predict=1200`, and **`format=MaintiDocResponse.model_json_schema()`** (enforces valid JSON with `status`, `answer`, `citations`, `uncertainties`, `clarification_question`, `proposed_action`).
+   - Attaches PNG bytes from `packet.selected_images` (auto-thumbnailed if `> 1024px` via PIL).
+   - Calls local Ollama (`OLLAMA_MODEL=qwen3-vl:2b`, or `qwen3.5:9b`/`qwen3:8b`) with `num_ctx=8192`, `num_predict=1200`, and **`format=MaintiDocResponse.model_json_schema()`** (enforces valid JSON). For lightweight `qwen3-vl:2b`, applies `<think>\n</think>\n` assistant prefill + `temperature=0.1, repeat_penalty=1.1` to prevent thinking loops, compacts prompt to top 5 elements (`[:1400]` chars) + top 1 image, and normalizes `status` aliases (`ok`/`success` → `answered`).
    - If Ollama is unavailable, falls back to `build_deterministic_fallback_response(packet)`.
-   - Appends any retrieved MCP history/open ticket summary to `resp.answer`.
-3. **Deterministic Citation Verification (`CitationValidator.validate_response`)** ([citations.py:L118-L213]):
+   - Appends a compact MCP history / open-ticket footer to `resp.answer` if not already cited.
+3. **Deterministic Citation Verification (`CitationValidator.validate_response`)** (`citations.py`):
    - Parses raw output via `parse_maintidoc_json()` (strips `<think>` tags or markdown fences).
    - Checks status consistency (`answered` must have `>= 1` citation).
    - Builds a secondary lookup map **`by_doc_elem[(document_id, element_id)]`** alongside `allowed_citations[canonical]`:
      - If missing from both → **hallucinated element** (`exists_in_evidence=False`).
      - If found in `by_doc_elem` but wrong page → **page mismatch** (`exists_in_evidence=True, page_matches=False`).
-   - Verifies RBAC group overlap (`rbac_authorized`) and verifies schema PNG exists on disk.
+   - Verifies RBAC group overlap (`rbac_authorized`) and verifies schema PNG exists on disk via `resolve_extracted_image_path()`.
    - Computes **Lexical Grounding Overlap (`_compute_lexical_support`)** over tokens with `len >= 3`:
      $$\text{overlap}(A, E) = \frac{|T_{\ge 3}(A) \cap T_{\ge 3}(E)|}{\min(|T_{\ge 3}(A)|, |T_{\ge 3}(E)|)}$$
-   - Returns `CitationValidationReport(is_valid, valid_citations, invalid_citations, mean_grounding_overlap, issues, details)`.
+   - Returns `CitationValidationReport` and hands back to `orchestrator_router`.
 
-### Stage 6: Human-in-the-Loop (HITL) Ticket Draft & Cryptographic Approval
-#### Node 6: `prepare_ticket_draft(state)` ([graph.py:L424-L464])
-- Triggered only if `wants_ticket_draft=True` and no ambiguity/denial/injection occurred.
-- Calls `mcp_client.prepare_ticket_draft(...)` → **`ApprovalTokenManager.issue_token()`** ([mcp/approval.py:L44-L77]):
+### Stage 6: Human-in-the-Loop (HITL) Ticket Draft & Cryptographic Approval (`cmms_ticket_draft`)
+#### Node 6: `cmms_ticket_draft` — `CMMSOperationsAgent.prepare_ticket(state)` (`agents.py:L600-L644`)
+- Dispatched by `orchestrator_router` only if `wants_ticket_draft=True` and no ambiguity/denial/injection occurred.
+- Calls `mcp_client.prepare_ticket_draft(...)` → **`ApprovalTokenManager.issue_token()`** (`mcp/approval.py`):
   1. Computes `content_hash = SHA256(canonical_json({equipment_id, title, description}))`.
   2. Signs `{u: user_id, h: content_hash, exp: now + 900s, jti}` using **HMAC-SHA256** with `MAINTIDOC_SECRET_KEY`.
   3. Attaches a unique `idempotency_key` (`idem-...`).
 - Sets `pending_human_approval = True` and attaches `proposed_action` to `MaintiDocResponse`. **LangGraph stops here (`END`)**—the AI can never create a ticket by itself.
 
 #### Separate Human Approval Call (`POST /api/v1/tickets/approve` → `approve_and_create_ticket()`)
-- When the technician clicks **Approve** in the UI, FastAPI calls `MaintenanceMCPService.create_ticket()` ([mcp/server.py:L84-L150]):
+- When the technician clicks **Approve** in Streamlit or the inline Telegram button, FastAPI calls `MaintenanceMCPService.create_ticket()` (`mcp/server.py`):
   1. Re-checks equipment RBAC (`check_equipment_access`).
   2. Verifies `approval_token` via `ApprovalTokenManager.verify_token()`:
      - Valid HMAC-SHA256 signature?
@@ -206,7 +238,7 @@ Follow a single request from the moment the technician types a question (e.g., `
   3. Checks `idempotency_key` in SQLite: if already used, returns the existing ticket instead of creating a duplicate.
 
 ### Stage 7: Privacy-First Audit Logging & Protected Image Serving
-- **`MinimalAuditLogger.log()`** ([security/audit.py]): Appends one JSONL line to `data/logs/audit.jsonl` with `request_id`, `user_id`, `user_groups`, `status`, `latency_ms`, `mcp_calls`, `model_calls`, `access_denied`, `injection_detected`, `document_ids_accessed`, and model/prompt versions—**never storing raw questions, images, or full document text**.
+- **`MinimalAuditLogger.log()`** (`security/audit.py`): Appends one JSONL line to `data/logs/audit.jsonl` with `request_id`, `user_id`, `user_groups`, `status`, `latency_ms`, `mcp_calls`, `model_calls`, `access_denied`, `injection_detected`, `document_ids_accessed`, `"architecture": "3-agent-supervisor"`, `active_agents`, and model/prompt versions—**never storing raw questions, images, or full document text**.
 - **Protected Image Endpoint (`GET /api/v1/documents/{document_id}/image/{element_id}`)**: Verifies Bearer token + `AuthManager.has_group_overlap(user.groups, doc.allowed_groups)` before serving PNGs (`403 Forbidden` if unauthorized).
 
 ---
@@ -239,9 +271,13 @@ Run across 6 categories (`textual_qa: 40`, `visual_diagram_qa: 30`, `mcp_consult
    The Cross-Encoder only reads text/OCR; keeping 30% RRF preserves visual CLIP matches (diagrams with minimal text) so schemas don't get buried.
 3. **Why does `CitationValidator` keep `by_doc_elem` alongside `allowed_citations`?**  
    To distinguish a completely fabricated element (`exists_in_evidence=False`) from a real element cited with the wrong page number (`exists_in_evidence=True, page_matches=False`).
-4. **Why check `check_equipment_access()` in `analyze_request()` when Qdrant already filters by `allowed_groups`?**  
+4. **Why check `check_equipment_access()` in `OrchestratorAgent.intake_and_plan()` when Qdrant already filters by `allowed_groups`?**  
    Fail-fast before retrieval/LLM compute, protects CMMS/MCP tools (not just Qdrant), and returns an explicit RBAC denial instead of a confusing `"no evidence found"`.
 5. **What prevents the AI from creating a CMMS ticket autonomously or altering it after approval?**  
-   LangGraph stops at `prepare_ticket_draft` (`END`). Creating a ticket requires a separate human-triggered call with a non-expired HMAC-SHA256 `approval_token` bound to `SHA256(equipment_id + title + description)` and `user_id`, plus an `idempotency_key` preventing duplicates.
+   LangGraph stops at `cmms_ticket_draft` (`CMMSOperationsAgent.prepare_ticket` → `END`). Creating a ticket requires a separate human-triggered call with a non-expired HMAC-SHA256 `approval_token` bound to `SHA256(equipment_id + title + description)` and `user_id`, plus an `idempotency_key` preventing duplicates.
 6. **Why enforce RBAC at 3 layers (Qdrant, FastAPI image route, CMMS/MCP)?**  
    Defense in depth: hiding a manual in the UI alone would still let `tech_n1` leak text via RAG queries, guess PNG download URLs, or query CMMS history directly.
+7. **Why use a 3-Agent Hub-and-Spoke architecture instead of a linear pipeline?**  
+   Separation of concerns and dynamic routing: `OrchestratorAgent` owns security, planning, routing, and final verified synthesis; `RAGDiagnosticAgent` owns retrieval, retry (`< 2` elements), and indirect-injection sanitization; `CMMSOperationsAgent` owns all MCP/GMAO reads and signed HITL ticket drafts. Every spoke reports back to `orchestrator_router`, so the supervisor can retry retrieval, skip CMMS when not needed, or abort immediately on injection/RBAC failure.
+8. **How are the 3 agents linked in LangGraph code?**  
+   In `src/maintidoc/agent/graph.py`, each agent's methods are registered as nodes on `StateGraph(AgentState)`. `orchestrator_router` (`OrchestratorAgent.decide_next`) writes `state["next_agent"]`, and `graph.add_conditional_edges("orchestrator_router", _route_from_orchestrator, {...})` dispatches to the matching node. Fixed return edges (`rag_agent` / `cmms_agent` / `orchestrator_synthesize` → `orchestrator_router`) form the Hub-and-Spoke loop.

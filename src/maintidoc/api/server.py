@@ -170,6 +170,7 @@ def create_app(
             "mcp_open_tickets": result.get("mcp_open_tickets"),
             "pending_human_approval": result.get("pending_human_approval", False),
             "ticket_draft": result.get("ticket_draft"),
+            "active_agents": result.get("active_agents", []),
             "trace_steps": result.get("trace_steps", []),
             "retrieval_metrics": pkt.retrieval_metrics if pkt else {},
         }

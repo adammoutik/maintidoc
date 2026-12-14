@@ -1,0 +1,1 @@
+Je suis devant la baie DELL-MD3800F-02 en photo. Comment configurer l'accès réseau des modules contrôleurs RAID et où trouver le Service Tag si je dois ouvrir un support, et quel est l'historique CMMS récent ?
