@@ -1,0 +1,95 @@
+========================================================================
+MAINTIDOC — LIVE PRESENTATION COMMANDS CHEAT SHEET (WINDOWS POWERSHELL)
+========================================================================
+
+------------------------------------------------------------------------
+1. FIRST-TIME LAPTOP SETUP (CLONE + .ENV)
+------------------------------------------------------------------------
+git clone https://github.com/adammoutik/maintidoc.git
+cd maintidoc
+copy .env.example .env
+
+# Open .env and set your keys:
+#   LLM_PROVIDER=groq
+#   GROQ_API_KEY=gsk_YOUR_GROQ_KEY
+#   GROQ_MODEL=qwen/qwen3.8-27b
+#   TELEGRAM_BOT_TOKEN=YOUR_TELEGRAM_BOT_TOKEN
+notepad .env
+
+
+------------------------------------------------------------------------
+2. START DOCKER STACK & SYNC PRE-INDEXED QDRANT VECTORS
+------------------------------------------------------------------------
+# Start Qdrant + MLflow + FastAPI + Streamlit (builds once, ~2 min)
+docker compose up -d --build
+
+# Check all 4 containers are Up / Healthy
+docker compose ps
+
+# Load the 501 text + 17 visual vectors into Docker Qdrant (takes ~3 sec)
+docker compose exec maintidoc-api python scripts/sync_local_to_qdrant_server.py --qdrant-url http://qdrant:6333
+
+
+------------------------------------------------------------------------
+3. OPEN THE INTERFACES IN YOUR BROWSER
+------------------------------------------------------------------------
+# Streamlit UI (Main Demo App) : http://localhost:8501
+# FastAPI Swagger Docs         : http://localhost:8000/docs
+# API Health Check             : http://localhost:8000/health
+# Qdrant Vector Dashboard      : http://localhost:6333/dashboard
+# MLflow Evaluation UI         : http://localhost:5000
+
+Start-Process "http://localhost:8501"
+
+
+------------------------------------------------------------------------
+4. RUN THE TELEGRAM BOT (2 OPTIONS)
+------------------------------------------------------------------------
+# OPTION A — Directly inside Docker (no local Python venv needed on laptop!)
+docker compose exec maintidoc-api pip install -q "python-telegram-bot>=21.0"
+docker compose exec -e TELEGRAM_BOT_TOKEN="YOUR_TELEGRAM_BOT_TOKEN" -e MAINTIDOC_API_URL="http://127.0.0.1:8000" maintidoc-api python -m maintidoc.bots.telegram_bot
+
+# OPTION B — From local Python virtual environment (if .venv is installed)
+.\.venv\Scripts\python.exe -m maintidoc.bots.telegram_bot
+
+# Telegram Bot Commands to demo live:
+#   /start   -> Welcome card + current role & quick buttons
+#   /status  -> Live API / Groq VLM / Qdrant health
+#   /role    -> Switch RBAC profile live (tech_n1 vs tech_n2)
+#   /docs    -> List manuals authorized for your current role
+#   /tickets -> List open CMMS tickets for an equipment
+#   (Send any question or hardware photo -> get cited answer + inline HITL Approve button!)
+
+
+------------------------------------------------------------------------
+5. QUICK LIVE VERIFICATION & PROFESSOR CODE-LEVEL DEMOS
+------------------------------------------------------------------------
+# Check FastAPI health & active Groq model
+Invoke-RestMethod http://localhost:8000/health
+
+# Inspect privacy-first JSONL audit log (last 5 requests — no raw questions stored!)
+Get-Content data\logs\audit.jsonl -Tail 5
+
+# Run automated test suite (9 tests: RBAC, HITL HMAC, 3-agent handoffs, Groq, injection)
+docker compose exec maintidoc-api pytest -q
+# (or locally: .\.venv\Scripts\python.exe -m pytest -q)
+
+# Run 150-scenario evaluation report (already pre-computed in data/eval/eval_report.json)
+Get-Content data\eval\eval_report.json | Select-Object -First 35
+
+
+------------------------------------------------------------------------
+6. TROUBLESHOOTING / QUICK RECOVERY DURING DEMO
+------------------------------------------------------------------------
+# If you edited .env (e.g. changed GROQ_API_KEY), recreate containers to reload it:
+docker compose up -d --force-recreate maintidoc-api maintidoc-ui
+
+# View live logs if something fails:
+docker compose logs --tail 40 maintidoc-api
+docker compose logs --tail 40 maintidoc-ui
+
+# Restart just Streamlit or API:
+docker compose restart maintidoc-ui maintidoc-api
+
+# Stop everything cleanly after the presentation:
+docker compose down
