@@ -312,6 +312,106 @@ def build_deterministic_fallback_response(packet: EvidencePacket) -> MaintiDocRe
     )
 
 
+DEFAULT_GROQ_MODEL = "meta-llama/llama-4-scout-17b-16e-instruct"
+GROQ_CHAT_COMPLETIONS_URL = "https://api.groq.com/openai/v1/chat/completions"
+
+
+def resolve_llm_provider(model_name: str | None = None) -> tuple[str, str]:
+    """Détermine le fournisseur LLM actif (`groq` ou `ollama`) et le modèle résolu."""
+    import os
+
+    explicit_provider = os.environ.get("LLM_PROVIDER", "").strip().lower()
+    groq_api_key = os.environ.get("GROQ_API_KEY", "").strip()
+    use_groq = explicit_provider == "groq" or (explicit_provider == "" and bool(groq_api_key))
+
+    if use_groq:
+        groq_default = os.environ.get("GROQ_MODEL", DEFAULT_GROQ_MODEL).strip() or DEFAULT_GROQ_MODEL
+        # Ignore un tag Ollama par défaut (ex: "qwen3-vl:2b") si Groq est sélectionné
+        if model_name and ":" not in model_name:
+            return "groq", model_name.strip()
+        return "groq", groq_default
+
+    ollama_default = os.environ.get("OLLAMA_MODEL", "qwen3-vl:2b").strip() or "qwen3-vl:2b"
+    return "ollama", (model_name or ollama_default).strip()
+
+
+def _call_groq_vlm(
+    system_prompt: str,
+    user_prompt: str,
+    image_bytes_list: list[bytes],
+    model_name: str,
+    api_key: str,
+    max_tokens: int = 1200,
+) -> str:
+    """Appelle l'API OpenAI-compatible de Groq (multimodal si images présentes, fallback texte sinon)."""
+    import base64
+    import httpx
+
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+
+    multimodal_content: list[dict[str, Any]] = [{"type": "text", "text": user_prompt}]
+    for raw_bytes in image_bytes_list[:4]:
+        b64 = base64.b64encode(raw_bytes).decode("ascii")
+        multimodal_content.append(
+            {
+                "type": "image_url",
+                "image_url": {"url": f"data:image/png;base64,{b64}"},
+            }
+        )
+
+    attempts: list[dict[str, Any]] = []
+    if image_bytes_list:
+        attempts.append(
+            {
+                "model": model_name,
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": multimodal_content},
+                ],
+                "temperature": 0.1,
+                "max_tokens": max_tokens,
+                "response_format": {"type": "json_object"},
+            }
+        )
+    attempts.append(
+        {
+            "model": model_name,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": 0.1,
+            "max_tokens": max_tokens,
+            "response_format": {"type": "json_object"},
+        }
+    )
+
+    last_exc: Exception | None = None
+    for payload in attempts:
+        try:
+            resp = httpx.post(
+                GROQ_CHAT_COMPLETIONS_URL,
+                headers=headers,
+                json=payload,
+                timeout=60.0,
+            )
+            resp.raise_for_status()
+            data = resp.json()
+            choices = data.get("choices") or []
+            if choices:
+                content = (choices[0].get("message", {}).get("content") or "").strip()
+                if content:
+                    return content
+        except Exception as exc:
+            last_exc = exc
+            logger.debug("Tentative Groq (%s) échouée : %s", model_name, exc)
+
+    raise ValueError(f"Appel Groq ({model_name}) échoué : {last_exc}")
+
+
 def _normalize_ollama_host(raw_host: str | None) -> str:
     """Normalise OLLAMA_HOST pour un client HTTP (remplace l'adresse de bind 0.0.0.0 par 127.0.0.1)."""
     from urllib.parse import urlsplit
@@ -341,10 +441,10 @@ def generate_grounded_answer(
     fallback_on_error: bool = True,
     mcp_context: str = "",
 ) -> tuple[MaintiDocResponse, str]:
-    """Appelle Ollama avec le paquet de preuves et valide la sortie avec `MaintiDocResponse`."""
+    """Appelle le VLM actif (Groq API ou Ollama local) avec le paquet de preuves et valide `MaintiDocResponse`."""
     import os
 
-    resolved_model = model_name or os.environ.get("OLLAMA_MODEL", "qwen3-vl:2b")
+    provider, resolved_model = resolve_llm_provider(model_name)
     resolved_host = _normalize_ollama_host(ollama_host or os.environ.get("OLLAMA_HOST"))
     if not packet.selected_elements:
         resp = build_deterministic_fallback_response(packet)
@@ -360,7 +460,7 @@ def generate_grounded_answer(
         if isinstance(loaded, dict) and loaded.get("system_prompt"):
             system_prompt = str(loaded["system_prompt"])
 
-    is_compact_vlm = "2b" in resolved_model.lower()
+    is_compact_vlm = provider == "ollama" and ("2b" in resolved_model.lower())
     prompt_packet = packet
     if is_compact_vlm:
         trimmed_elems = [
@@ -440,6 +540,29 @@ def generate_grounded_answer(
             except Exception:
                 pass
             image_bytes_list.append(raw_img_bytes)
+
+    if provider == "groq":
+        try:
+            groq_api_key = os.environ.get("GROQ_API_KEY", "").strip()
+            if not groq_api_key:
+                raise ValueError("GROQ_API_KEY manquante dans l'environnement.")
+            candidate_raw = _call_groq_vlm(
+                system_prompt=system_prompt,
+                user_prompt=user_prompt,
+                image_bytes_list=image_bytes_list,
+                model_name=resolved_model,
+                api_key=groq_api_key,
+                max_tokens=num_predict,
+            )
+            default_doc = packet.selected_elements[0].document_id
+            parsed = parse_maintidoc_json(candidate_raw, default_doc_id=default_doc)
+            return parsed, candidate_raw
+        except Exception as exc:
+            logger.warning("Appel Groq (%s) non disponible ou échoué : %s", resolved_model, exc)
+            if not fallback_on_error:
+                raise
+            fallback = build_deterministic_fallback_response(packet)
+            return fallback, fallback.model_dump_json(indent=2)
 
     try:
         from ollama import Client

@@ -38,8 +38,10 @@ from maintidoc.security.auth import DEMO_USERS
 from maintidoc.storage.vector_store import EmbeddingManager, MaintiDocVectorStore
 from maintidoc.validation.citations import (
     CitationValidator,
+    DEFAULT_GROQ_MODEL,
     _normalize_ollama_host,
     resolve_extracted_image_path,
+    resolve_llm_provider,
 )
 
 MANUALS_DIR = APP_DIR / "data" / "manuals"
@@ -247,18 +249,50 @@ with st.sidebar:
     enable_local_ocr = st.toggle("Activer OCR local (RapidOCR)", value=True)
 
     st.divider()
+    detected_provider, detected_model = resolve_llm_provider()
+    groq_key_present = bool(os.environ.get("GROQ_API_KEY", "").strip())
     ollama_online, installed_models, ollama_host_url = check_ollama_health(default_ollama_model)
-    model_presets = [default_ollama_model]
-    for m in installed_models:
-        if m not in model_presets:
-            model_presets.append(m)
-    ollama_model = st.selectbox(
-        "Modèle VLM Ollama",
-        options=model_presets,
-        index=0,
-        help=f"Hôte Ollama : {ollama_host_url}",
+
+    provider_options = ["groq", "ollama"] if groq_key_present else ["ollama", "groq"]
+    provider_default_idx = provider_options.index(detected_provider) if detected_provider in provider_options else 0
+    llm_provider_choice = st.selectbox(
+        "Fournisseur VLM",
+        options=provider_options,
+        index=provider_default_idx,
+        format_func=lambda p: "⚡ Groq Cloud API (Vision)" if p == "groq" else "🖥️ Ollama Local",
     )
-    use_ollama = st.toggle("Appeler Ollama (sinon synthèse extractive)", value=ollama_online)
+    os.environ["LLM_PROVIDER"] = llm_provider_choice
+
+    if llm_provider_choice == "groq":
+        groq_presets = [
+            os.environ.get("GROQ_MODEL", DEFAULT_GROQ_MODEL).strip() or DEFAULT_GROQ_MODEL,
+            "meta-llama/llama-4-scout-17b-16e-instruct",
+            "meta-llama/llama-4-maverick-17b-128e-instruct",
+            "llama-3.3-70b-versatile",
+        ]
+        groq_presets = list(dict.fromkeys(groq_presets))
+        ollama_model = st.selectbox(
+            "Modèle VLM Groq",
+            options=groq_presets,
+            index=0,
+            help="Requiert GROQ_API_KEY dans .env",
+        )
+        vlm_online = groq_key_present
+        use_ollama = st.toggle("Appeler le VLM Groq (sinon synthèse extractive)", value=groq_key_present)
+    else:
+        model_presets = [default_ollama_model]
+        for m in installed_models:
+            if m not in model_presets:
+                model_presets.append(m)
+        ollama_model = st.selectbox(
+            "Modèle VLM Ollama",
+            options=model_presets,
+            index=0,
+            help=f"Hôte Ollama : {ollama_host_url}",
+        )
+        vlm_online = ollama_online
+        use_ollama = st.toggle("Appeler Ollama (sinon synthèse extractive)", value=ollama_online)
+
     equipment_filter = st.multiselect(
         "Filtrer par famille d'équipement",
         options=[e.value for e in EquipmentFamily],
@@ -266,7 +300,10 @@ with st.sidebar:
 
     st.divider()
     qdrant_mode_label = f"Serveur ({os.environ.get('QDRANT_URL')})" if os.environ.get("QDRANT_URL") else "Disque local"
-    st.caption(f"🔌 **Ollama** : {'🟢 En ligne' if ollama_online else '🔴 Hors-ligne'} (`{ollama_host_url}`)")
+    if llm_provider_choice == "groq":
+        st.caption(f"⚡ **Groq API** : {'🟢 Clé configurée' if groq_key_present else '🔴 GROQ_API_KEY manquante'}")
+    else:
+        st.caption(f"🔌 **Ollama** : {'🟢 En ligne' if ollama_online else '🔴 Hors-ligne'} (`{ollama_host_url}`)")
     st.caption(f"🗄️ **Qdrant** : `{qdrant_mode_label}`")
 
 store = get_vector_store(text_model_choice, clip_model_choice)
@@ -278,7 +315,14 @@ agent = MaintiDocAgent(retriever=retriever, mcp_client=mcp_client, audit_logger=
 validator = CitationValidator()
 
 stats_banner = store.get_store_statistics()
-model_ready = ollama_online and (ollama_model in installed_models or any(ollama_model.split(":")[0] in m for m in installed_models))
+if llm_provider_choice == "groq":
+    model_ready = groq_key_present
+    vlm_badge_label = f"Groq VLM : {ollama_model.split('/')[-1]} ({'Prêt' if model_ready else 'Clé manquante'})"
+else:
+    model_ready = ollama_online and (
+        ollama_model in installed_models or any(ollama_model.split(":")[0] in m for m in installed_models)
+    )
+    vlm_badge_label = f"Ollama VLM : {ollama_model} ({'Prêt' if model_ready else 'Hors-ligne'})"
 reranker_badge = "🎯 Reranker Fine-Tuné" if ft_dir.is_dir() and str(ft_dir) == reranker_model_choice else "Cross-Encoder Base"
 
 st.markdown(
@@ -290,8 +334,8 @@ st.markdown(
     Orchestration LangGraph · Serveur MCP & Validation Humaine (HITL) · Audit JSONL
   </p>
   <div class="pill-row">
-    <span class="status-pill {'pill-ok' if ollama_online else 'pill-warn'}">
-      {'●' if ollama_online else '○'} Ollama VLM : {ollama_model} ({'Prêt' if model_ready else 'Hors-ligne'})
+    <span class="status-pill {'pill-ok' if vlm_online else 'pill-warn'}">
+      {'●' if vlm_online else '○'} {vlm_badge_label}
     </span>
     <span class="status-pill pill-info">
       🗄️ Qdrant : {stats_banner['textual_points_count']} txt · {stats_banner['visual_points_count']} schémas ({'Docker' if os.environ.get('QDRANT_URL') else 'Local'})

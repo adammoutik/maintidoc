@@ -284,3 +284,101 @@ def test_three_agent_orchestration_handoffs(tmp_path: Path) -> None:
     )
     assert blocked["access_granted"] is False
     assert blocked["active_agents"] == ["orchestrator_agent"]
+
+
+def test_groq_vlm_provider_dispatch_and_parsing(monkeypatch):
+    """Vérifie le routage automatique vers Groq API dès que GROQ_API_KEY est défini."""
+    import json
+    import httpx
+    from maintidoc.models import EvidencePacket, RetrievalCandidate, SearchFilter
+    from maintidoc.validation.citations import (
+        DEFAULT_GROQ_MODEL,
+        generate_grounded_answer,
+        resolve_llm_provider,
+    )
+
+    monkeypatch.setenv("GROQ_API_KEY", "gsk_test_dummy_key")
+    monkeypatch.delenv("LLM_PROVIDER", raising=False)
+    monkeypatch.delenv("GROQ_MODEL", raising=False)
+
+    prov, model = resolve_llm_provider("qwen3-vl:2b")
+    assert prov == "groq"
+    assert model == DEFAULT_GROQ_MODEL
+
+    captured = {}
+
+    class _FakeResp:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {
+                "choices": [
+                    {
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "status": "answered",
+                                    "answer": "Le voyant orange indique un avertissement AL-01 ou AL-02.",
+                                    "citations": [
+                                        {
+                                            "document_id": "SAN-MAN-001",
+                                            "page": 5,
+                                            "element_id": "p05_table_01",
+                                        }
+                                    ],
+                                    "uncertainties": [],
+                                    "clarification_question": None,
+                                    "proposed_action": None,
+                                }
+                            )
+                        }
+                    }
+                ]
+            }
+
+    def _fake_post(url, headers=None, json=None, timeout=None):
+        captured["url"] = url
+        captured["headers"] = headers
+        captured["payload"] = json
+        return _FakeResp()
+
+    monkeypatch.setattr(httpx, "post", _fake_post)
+
+    el = RetrievalCandidate(
+        point_id="pt-1",
+        document_id="SAN-MAN-001",
+        equipment_type="SAN-LAB-2000",
+        page=5,
+        element_id="p05_table_01",
+        modality="table",
+        text="AL-01 Orange Chemin FC dégradé",
+        allowed_groups=["tech_n1"],
+        final_score=0.95,
+    )
+    pkt = EvidencePacket(
+        query="Que signifie le voyant orange ?",
+        applied_filters=SearchFilter(user_id="tech_n1", user_groups=["tech_n1"]),
+        selected_elements=[el],
+        selected_images=[],
+        allowed_citations={
+            "SAN-MAN-001:p05:p05_table_01": {
+                "document_id": "SAN-MAN-001",
+                "page": 5,
+                "element_id": "p05_table_01",
+                "modality": "table",
+                "allowed_groups": ["tech_n1"],
+                "text": el.text,
+                "ocr_text": "",
+            }
+        },
+    )
+
+    resp, _ = generate_grounded_answer(pkt, fallback_on_error=False)
+    assert captured["url"] == "https://api.groq.com/openai/v1/chat/completions"
+    assert captured["headers"]["Authorization"] == "Bearer gsk_test_dummy_key"
+    assert captured["payload"]["model"] == DEFAULT_GROQ_MODEL
+    assert captured["payload"]["response_format"] == {"type": "json_object"}
+    assert resp.status == "answered"
+    assert len(resp.citations) == 1
+    assert resp.citations[0].element_id == "p05_table_01"

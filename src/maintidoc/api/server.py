@@ -114,9 +114,14 @@ def create_app(
 
     @application.get("/health")
     def health() -> dict[str, Any]:
+        from maintidoc.validation.citations import resolve_llm_provider
+
+        provider, active_model = resolve_llm_provider()
         return {
             "status": "ok",
             "service": "maintidoc-api",
+            "llm_provider": provider,
+            "default_llm_model": active_model,
             "default_ollama_model": os.environ.get("OLLAMA_MODEL", "qwen3-vl:2b"),
             "qdrant_mode": "server" if os.environ.get("QDRANT_URL") else "local",
         }
