@@ -312,7 +312,7 @@ def build_deterministic_fallback_response(packet: EvidencePacket) -> MaintiDocRe
     )
 
 
-DEFAULT_GROQ_MODEL = "meta-llama/llama-4-scout-17b-16e-instruct"
+DEFAULT_GROQ_MODEL = "qwen/qwen3.8-27b"
 GROQ_CHAT_COMPLETIONS_URL = "https://api.groq.com/openai/v1/chat/completions"
 
 

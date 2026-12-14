@@ -266,9 +266,9 @@ with st.sidebar:
     if llm_provider_choice == "groq":
         groq_presets = [
             os.environ.get("GROQ_MODEL", DEFAULT_GROQ_MODEL).strip() or DEFAULT_GROQ_MODEL,
-            "meta-llama/llama-4-scout-17b-16e-instruct",
-            "meta-llama/llama-4-maverick-17b-128e-instruct",
-            "llama-3.3-70b-versatile",
+            "qwen/qwen3.8-27b",
+            "openai/gpt-oss-120b",
+            "openai/gpt-oss-20b",
         ]
         groq_presets = list(dict.fromkeys(groq_presets))
         ollama_model = st.selectbox(
