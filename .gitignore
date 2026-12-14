@@ -15,3 +15,6 @@ mlflow.db
 models/
 *.sqlite3-journal
 visualizer/
+*.ipynb
+MAINTIDOC_COMPLETE_DEFENSE_BLUEPRINT.md
+learning-studio/

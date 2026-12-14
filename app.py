@@ -12,7 +12,11 @@ from __future__ import annotations
 import json
 import os
 import sys
+import threading
+import time
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 import httpx
 import pandas as pd
@@ -20,6 +24,7 @@ import streamlit as st
 from dotenv import load_dotenv
 
 load_dotenv()
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 
 APP_DIR = Path(__file__).resolve().parent
 SRC_DIR = APP_DIR / "src"
@@ -203,6 +208,120 @@ def get_mcp_client() -> MaintenanceMCPClient:
     return MaintenanceMCPClient(service=MaintenanceMCPService(cmms_store=CMMSStore(db_path=CMMS_DB)))
 
 
+def _hf_repo_cache_dir(repo_id: str) -> Path:
+    hub_cache = os.environ.get("HF_HUB_CACHE")
+    if hub_cache:
+        base = Path(hub_cache)
+    else:
+        hf_home = Path(os.environ.get("HF_HOME", Path.home() / ".cache" / "huggingface"))
+        base = hf_home / "hub"
+    return base / f"models--{repo_id.replace('/', '--')}"
+
+
+def _is_model_cached(repo_or_path: str) -> bool:
+    local_dir = Path(repo_or_path)
+    if local_dir.is_dir():
+        return True
+    snap_root = _hf_repo_cache_dir(repo_or_path) / "snapshots"
+    if not snap_root.is_dir():
+        return False
+    return any(
+        any(snap.rglob(pat))
+        for snap in snap_root.iterdir()
+        if snap.is_dir()
+        for pat in ("model.safetensors", "pytorch_model.bin", "*.safetensors")
+    )
+
+
+def _get_hf_repo_total_bytes(repo_id: str) -> int:
+    try:
+        from huggingface_hub import HfApi
+
+        info = HfApi().repo_info(repo_id=repo_id, repo_type="model", files_metadata=True)
+        return sum(int(getattr(s, "size", 0) or 0) for s in (info.siblings or []))
+    except Exception:
+        return 0
+
+
+def _current_downloaded_bytes(repo_id: str) -> int:
+    blobs_dir = _hf_repo_cache_dir(repo_id) / "blobs"
+    if not blobs_dir.is_dir():
+        return 0
+    total = 0
+    for p in blobs_dir.iterdir():
+        try:
+            if p.is_file():
+                total += p.stat().st_size
+        except OSError:
+            pass
+    return total
+
+
+def _load_model_with_progress(label: str, repo_or_path: str, loader_fn: Callable[[], Any]) -> None:
+    cached_on_disk = _is_model_cached(repo_or_path)
+    if cached_on_disk:
+        with st.spinner(f"Chargement en mémoire de {label}…"):
+            loader_fn()
+        return
+
+    total_bytes = _get_hf_repo_total_bytes(repo_or_path)
+    baseline_bytes = _current_downloaded_bytes(repo_or_path)
+    err_holder: list[BaseException] = []
+
+    def _worker() -> None:
+        try:
+            loader_fn()
+        except BaseException as exc:
+            err_holder.append(exc)
+
+    thread = threading.Thread(target=_worker, daemon=True)
+    thread.start()
+
+    slot = st.empty()
+    bar = slot.progress(0.0, text=f"📥 Téléchargement {label} (`{repo_or_path}`)…")
+    t_start = time.monotonic()
+    while thread.is_alive():
+        dl_bytes = max(0, _current_downloaded_bytes(repo_or_path))
+        dl_mb = dl_bytes / (1024 * 1024)
+        elapsed = max(0.1, time.monotonic() - t_start)
+        speed_mbs = max(0.0, (dl_bytes - baseline_bytes) / (1024 * 1024) / elapsed)
+        if total_bytes > 0:
+            ratio = min(0.99, dl_bytes / total_bytes)
+            tot_mb = total_bytes / (1024 * 1024)
+            msg = (
+                f"📥 Téléchargement {label} : {dl_mb:.1f} / {tot_mb:.1f} Mo "
+                f"({ratio:.0%} · {speed_mbs:.1f} Mo/s)"
+            )
+        else:
+            ratio = min(0.95, (elapsed % 20.0) / 20.0)
+            msg = f"📥 Téléchargement {label} : {dl_mb:.1f} Mo téléchargés ({speed_mbs:.1f} Mo/s)…"
+        bar.progress(ratio, text=msg)
+        thread.join(timeout=0.4)
+
+    if err_holder:
+        slot.empty()
+        raise err_holder[0]
+    bar.progress(1.0, text=f"✅ {label} téléchargé et prêt")
+    time.sleep(0.3)
+    slot.empty()
+
+
+def _ensure_pipeline_models_ready(
+    store: MaintiDocVectorStore,
+    reranker: MultilingualReranker,
+    use_reranker: bool,
+    text_model: str,
+    clip_model: str,
+    reranker_model: str,
+) -> None:
+    if store.embedder._text_encoder is None:
+        _load_model_with_progress("Embeddings textuels", text_model, lambda: store.embedder.text_encoder)
+    if store.embedder._clip_encoder is None:
+        _load_model_with_progress("Encodeur visuel CLIP", clip_model, lambda: store.embedder.clip_encoder)
+    if use_reranker and reranker._cross_encoder is None and not reranker._load_failed:
+        _load_model_with_progress("Reranker Cross-Encoder", reranker_model, lambda: reranker.cross_encoder)
+
+
 # ---------------------------------------------------------------------------
 # SIDEBAR : SESSION RBAC, MODÈLES & ÉTAT SYSTÈME
 # ---------------------------------------------------------------------------
@@ -305,6 +424,14 @@ with st.sidebar:
     else:
         st.caption(f"🔌 **Ollama** : {'🟢 En ligne' if ollama_online else '🔴 Hors-ligne'} (`{ollama_host_url}`)")
     st.caption(f"🗄️ **Qdrant** : `{qdrant_mode_label}`")
+    models_to_check = [("Texte", text_model_choice), ("CLIP", clip_model_choice)]
+    if use_reranker:
+        models_to_check.append(("Reranker", reranker_model_choice))
+    missing_models = [lbl for lbl, repo in models_to_check if not _is_model_cached(repo)]
+    if missing_models:
+        st.caption(f"📦 **Modèles HF** : 🟡 À télécharger ({', '.join(missing_models)})")
+    else:
+        st.caption("📦 **Modèles HF** : 🟢 Tous en cache")
 
 store = get_vector_store(text_model_choice, clip_model_choice)
 reranker = get_reranker(reranker_model_choice, use_reranker)
@@ -396,6 +523,14 @@ with tab_agent:
             st.image(str(SAMPLE_PANEL_IMG), caption="FIG-04 — Panneau de supervision SAN-LAB 2000", width=260)
 
     if st.button("🚀 Exécuter le Workflow Agentique MaintiDoc", type="primary"):
+        _ensure_pipeline_models_ready(
+            store=store,
+            reranker=reranker,
+            use_reranker=use_reranker,
+            text_model=text_model_choice,
+            clip_model=clip_model_choice,
+            reranker_model=reranker_model_choice,
+        )
         img_bytes = None
         if agent_photo is not None:
             img_bytes = agent_photo.getvalue()
@@ -643,6 +778,14 @@ with tab_step2:
         value="Que signifie le voyant orange sur le SAN-LAB 2000 ?",
     )
     if st.button("🔍 Tester la recherche hybride + RRF + Reranker"):
+        _ensure_pipeline_models_ready(
+            store=store,
+            reranker=reranker,
+            use_reranker=use_reranker,
+            text_model=text_model_choice,
+            clip_model=clip_model_choice,
+            reranker_model=reranker_model_choice,
+        )
         pkt2 = retriever.search_and_select_evidence(
             question=q_s2,
             search_filter=SearchFilter(user_groups=user_groups, equipment_types=equipment_filter or None),

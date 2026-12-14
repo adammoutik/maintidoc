@@ -41,6 +41,7 @@ services:
       - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen3-vl:2b}
       - MAINTIDOC_TEXT_MODEL=${MAINTIDOC_TEXT_MODEL:-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}
       - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - HF_HUB_DISABLE_XET=${HF_HUB_DISABLE_XET:-1}
     volumes:
       - ./data:/app/data
       - ./models:/app/models
@@ -76,6 +77,7 @@ services:
       - MAINTIDOC_TEXT_MODEL=${MAINTIDOC_TEXT_MODEL:-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}
       - MAINTIDOC_API_URL=http://maintidoc-api:8000
       - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - HF_HUB_DISABLE_XET=${HF_HUB_DISABLE_XET:-1}
     volumes:
       - ./data:/app/data
       - ./models:/app/models
